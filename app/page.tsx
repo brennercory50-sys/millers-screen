@@ -1,17 +1,6 @@
 import HomeHero from '@/components/home-hero'
-import TrustStrip from '@/components/trust-strip'
 import GalleryCarousel from '@/components/gallery-carousel'
 import TestimonialsSection from '@/components/testimonials-section'
 import AuthorityStrip from '@/components/authority-strip'
-
-export default function HomePage() {
-  return (
-    <>
-      <HomeHero />
-      <TrustStrip />
-      <GalleryCarousel />
-      <TestimonialsSection />
-      <AuthorityStrip />
-    </>
-  )
-}
+import { OmegaTrust, OmegaMegaview, OmegaServices, OmegaEngineering, OmegaCollection, OmegaLegacy, OmegaQuote } from '@/components/omega-home'
+export default function HomePage(){return <><HomeHero/><OmegaTrust/><OmegaMegaview/><OmegaServices/><OmegaEngineering/><OmegaCollection/><GalleryCarousel/><OmegaLegacy/><TestimonialsSection/><AuthorityStrip/><OmegaQuote/></>}

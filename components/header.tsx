@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 // --- Nav Data ---
 
 const services = [
+  { label: 'Pool Enclosures', href: '/pool-enclosures' },
   { label: 'Screen Rooms', href: '/screen-rooms' },
   { label: 'Rescreening', href: '/rescreen' },
   { label: 'Repairs', href: '/repair' },
@@ -28,6 +29,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { label: 'Services', hasDropdown: true },
   { label: 'MegaView®', href: '/megaview', featured: true },
+  { label: 'Projects', href: '/showcase' },
   { label: 'Financing', href: '/financing' },
   { label: 'Resources', href: '/blog' },
   { label: 'About', href: '/about' },
@@ -111,45 +113,45 @@ export default function Header() {
     if (featured) {
       return cn(
         'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-150 text-white',
-        isActive(href) ? 'bg-green-700' : 'bg-green-600 hover:bg-green-700'
+        isActive(href) ? 'bg-accent-red-hover' : 'bg-accent-red hover:bg-accent-red-hover'
       )
     }
     return cn(
       'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-150',
-      isActive(href) ? 'text-green-700 bg-green-50 font-semibold' : 'text-gray-700 hover:text-green-700 hover:bg-green-50'
+      isActive(href) ? 'text-red-300 bg-white/10 font-semibold' : 'text-text-primary hover:text-red-300 hover:bg-white/10'
     )
   }
 
   const dropdownItemCls = (href: string) =>
     cn(
       'block px-4 py-2.5 text-sm transition-colors duration-150',
-      isActive(href) ? 'text-green-700 bg-green-50 font-medium' : 'text-gray-700 hover:text-green-700 hover:bg-green-50'
+      isActive(href) ? 'text-red-300 bg-white/10 font-medium' : 'text-text-primary hover:text-red-300 hover:bg-white/10'
     )
 
   const mobileLinkCls = (href: string, featured?: boolean) => {
     if (featured) {
       return cn(
         'block px-4 py-3 rounded-lg text-sm font-medium mb-1 transition-colors duration-150 text-white',
-        isActive(href) ? 'bg-green-700' : 'bg-green-600 hover:bg-green-700'
+        isActive(href) ? 'bg-accent-red-hover' : 'bg-accent-red hover:bg-accent-red-hover'
       )
     }
     return cn(
       'block px-4 py-3 rounded-lg text-sm font-medium mb-1 transition-colors duration-150',
-      isActive(href) ? 'text-green-700 bg-green-50 font-semibold' : 'text-gray-700 hover:text-green-700 hover:bg-green-50'
+      isActive(href) ? 'text-red-300 bg-white/10 font-semibold' : 'text-text-primary hover:text-red-300 hover:bg-white/10'
     )
   }
 
   const mobileDropdownItemCls = (href: string) =>
     cn(
       'block px-3 py-2.5 rounded-md text-sm transition-colors duration-150',
-      isActive(href) ? 'text-green-700 bg-green-50 font-medium' : 'text-gray-600 hover:text-green-700 hover:bg-green-50'
+      isActive(href) ? 'text-red-300 bg-white/10 font-medium' : 'text-muted hover:text-red-300 hover:bg-white/10'
     )
 
   return (
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 bg-white transition-shadow duration-300',
+          'fixed top-0 left-0 right-0 z-50 bg-bg-0 border-b border-line transition-shadow duration-300',
           isScrolled ? 'shadow-md' : 'shadow-sm'
         )}
         role="banner"
@@ -167,7 +169,7 @@ export default function Header() {
               />
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+            <nav className="hidden xl:flex items-center gap-1" aria-label="Main navigation">
               {navItems.map(item => {
                 if (item.hasDropdown) {
                   return (
@@ -186,7 +188,7 @@ export default function Header() {
                         onClick={() => setIsServicesOpen(p => !p)}
                         className={cn(
                           'flex items-center gap-1 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-150',
-                          isServicesOpen ? 'text-green-700 bg-green-50' : 'text-gray-700 hover:text-green-700 hover:bg-green-50'
+                          isServicesOpen ? 'text-red-300 bg-white/10' : 'text-text-primary hover:text-red-300 hover:bg-white/10'
                         )}
                       >
                         {item.label}
@@ -206,7 +208,7 @@ export default function Header() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -8 }}
                             transition={{ duration: 0.15, ease: 'easeOut' }}
-                            className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-[9999]"
+                            className="absolute top-full left-0 mt-1 w-52 bg-panel rounded-xl shadow-xl border border-line py-2 z-[9999]"
                             onMouseEnter={onServicesEnter}
                             onMouseLeave={onServicesLeave}
                           >
@@ -243,15 +245,16 @@ export default function Header() {
             <div className="flex items-center gap-3">
               <a
                 href="tel:+13867568770"
-                className="hidden md:flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold rounded-lg transition-colors duration-150"
+                className="hidden md:flex items-center gap-2 px-4 py-2 bg-accent-red hover:bg-accent-red-hover text-white text-sm font-semibold rounded-lg transition-colors duration-150"
                 aria-label="Call us"
               >
                 <Phone size={16} aria-hidden="true" />
                 <span className="hidden lg:inline">Call Now</span>
               </a>
+              <Link href="/contact#form" className="hidden xl:inline-flex btn-primary text-sm">Request a quote</Link>
               <button
                 onClick={toggleMenu}
-                className="lg:hidden p-2 rounded-md text-gray-700 hover:text-green-700 hover:bg-green-50 transition-colors duration-150"
+                className="xl:hidden p-2 rounded-md text-text-primary hover:text-red-300 hover:bg-white/10 transition-colors duration-150"
                 aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-nav-drawer"
@@ -270,7 +273,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm xl:hidden"
             onClick={() => setIsMenuOpen(false)}
             aria-hidden="true"
           />
@@ -287,15 +290,15 @@ export default function Header() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.28, ease: 'easeInOut' }}
-            className="fixed top-0 right-0 h-full w-80 max-w-[90vw] z-50 bg-white shadow-2xl flex flex-col lg:hidden"
+            className="fixed top-0 right-0 h-[100dvh] w-80 max-w-[90vw] z-50 bg-panel shadow-2xl flex flex-col xl:hidden"
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-line">
               <Link href="/" onClick={() => setIsMenuOpen(false)} aria-label="Home">
                 <Image src="/logo.png" alt="Miller's Screen" width={120} height={36} className="h-9 w-auto" />
               </Link>
               <button
                 onClick={() => setIsMenuOpen(false)}
-                className="p-2 rounded-md text-gray-500 hover:text-green-700 hover:bg-green-50 transition-colors"
+                className="p-2 rounded-md text-muted hover:text-red-300 hover:bg-white/10 transition-colors"
                 aria-label="Close menu"
               >
                 <X size={22} aria-hidden="true" />
@@ -311,7 +314,7 @@ export default function Header() {
                         onClick={toggleMobileServices}
                         aria-expanded={isMobileServicesOpen}
                         aria-controls="mobile-services-list"
-                        className="w-full flex items-center justify-between px-4 py-3 rounded-lg text-gray-800 font-medium hover:bg-green-50 hover:text-green-700 transition-colors duration-150"
+                        className="w-full flex items-center justify-between px-4 py-3 rounded-lg text-text-primary font-medium hover:bg-white/10 hover:text-red-300 transition-colors duration-150"
                       >
                         {item.label}
                         <ChevronDown
@@ -331,7 +334,7 @@ export default function Header() {
                             transition={{ duration: 0.22, ease: 'easeInOut' }}
                             className="overflow-hidden"
                           >
-                            <div className="ml-4 pl-4 border-l-2 border-green-100 py-1">
+                            <div className="ml-4 pl-4 border-l-2 border-line py-1">
                               {services.map(service => (
                                 <Link
                                   key={service.href}
@@ -363,10 +366,10 @@ export default function Header() {
               })}
             </div>
 
-            <div className="p-4 border-t border-gray-100 space-y-3">
+            <div className="p-4 border-t border-line space-y-3">
               <a
                 href="tel:+13867568770"
-                className="flex items-center justify-center gap-2 w-full py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-150"
+                className="flex items-center justify-center gap-2 w-full py-3 bg-accent-red hover:bg-accent-red-hover text-white font-semibold rounded-lg transition-colors duration-150"
                 onClick={() => setIsMenuOpen(false)}
                 aria-label="Call us now"
               >
@@ -376,7 +379,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setIsMenuOpen(false)}
-                className="flex items-center justify-center w-full py-3 border-2 border-green-600 text-green-700 font-semibold rounded-lg hover:bg-green-50 transition-colors duration-150"
+                className="flex items-center justify-center w-full py-3 border-2 border-accent-red text-red-300 font-semibold rounded-lg hover:bg-white/10 transition-colors duration-150"
               >
                 Get a Free Quote
               </Link>
