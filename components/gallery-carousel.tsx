@@ -54,9 +54,10 @@ export default function GalleryCarousel() {
     setCurrentIndex(prev => (prev - 1 + totalPages) % totalPages)
   }
 
+  const safeIndex = Math.min(currentIndex,totalPages-1)
   const visibleProjects = activeProjects.slice(
-    currentIndex * ITEMS_PER_PAGE,
-    currentIndex * ITEMS_PER_PAGE + ITEMS_PER_PAGE
+    safeIndex * ITEMS_PER_PAGE,
+    safeIndex * ITEMS_PER_PAGE + ITEMS_PER_PAGE
   )
 
   return (
@@ -64,12 +65,9 @@ export default function GalleryCarousel() {
       <div className="section-container">
         <div className="flex items-center justify-center gap-3 mb-8">
           <h2 className="text-2xl md:text-3xl font-bold text-text-primary text-center">
-            Active Projects
+            Approved project highlights
           </h2>
-          <span className="flex items-center gap-1.5 px-2.5 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-full">
-            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-            Live
-          </span>
+
         </div>
 
         {isLoading ? (
@@ -80,7 +78,7 @@ export default function GalleryCarousel() {
           </div>
         ) : activeProjects.length === 0 ? (
           <div className="text-center py-8 text-muted">
-            No active jobs right now — check back soon.
+            Live project highlights are unavailable. Explore our existing collection instead.
           </div>
         ) : (
           <div className="relative">
@@ -163,10 +161,10 @@ export default function GalleryCarousel() {
 
         <div className="flex justify-center mt-8">
           <Link
-            href="/jobs"
+            href={activeProjects.length ? '/jobs' : '/showcase'}
             className="inline-flex items-center gap-2 px-6 py-3 bg-accent-red hover:bg-accent-red-hover text-white font-semibold rounded-lg transition-colors duration-150"
           >
-            View All Active Jobs
+            Explore project library
           </Link>
         </div>
       </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -17,6 +17,11 @@ async function fetchGallery(): Promise<GalleryApiResponse> {
 }
 
 export default function ShowcaseClient() {
+  const [favorites,setFavorites]=useState<string[]>([])
+  const [favoritesReady,setFavoritesReady]=useState(false)
+  useEffect(()=>{try{const parsed=JSON.parse(localStorage.getItem('ms-project-favorites')||'[]');if(Array.isArray(parsed))setFavorites(parsed.filter((p):p is string=>typeof p==='string').slice(0,100))}catch{}setFavoritesReady(true)},[])
+  useEffect(()=>{if(favoritesReady){try{localStorage.setItem('ms-project-favorites',JSON.stringify(favorites))}catch{}}},[favorites,favoritesReady])
+  const toggleFavorite=(id:string)=>setFavorites(old=>old.includes(id)?old.filter(v=>v!==id):[...old,id].slice(0,100))
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [selectedProject, setSelectedProject] = useState<GalleryProject | null>(null)
 
@@ -58,6 +63,8 @@ export default function ShowcaseClient() {
   }
 
   const filteredProjects = selectedCategory ? getProjectsForCategory(selectedCategory) : []
+  const savedProjects = displayCategories.flatMap(getProjectsForCategory).filter((p,i,all)=>favorites.includes(p.id)&&all.findIndex(x=>x.id===p.id)===i)
+  useEffect(()=>{if(!selectedProject)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setSelectedProject(null)};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[selectedProject])
 
   return (
     <>
@@ -106,6 +113,7 @@ export default function ShowcaseClient() {
             </p>
           </motion.div>
 
+          {savedProjects.length>0 && <div className="mb-8"><h3 className="font-bold text-xl mb-3">Your saved projects</h3><div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{savedProjects.map(p=><div key={p.id} className="border border-line p-3 rounded-lg"><button type="button" className="block w-full text-left" onClick={()=>setSelectedProject(p)}>{p.name}</button><button type="button" className="text-red-300 text-sm py-2" onClick={()=>toggleFavorite(p.id)}>Remove favorite</button></div>)}</div></div>}
           {isLoading ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
               {Array.from({ length: 7 }).map((_, i) => (
@@ -120,6 +128,7 @@ export default function ShowcaseClient() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
+                  aria-pressed={selectedCategory===category}
                   onClick={() => setSelectedCategory(category)}
                   className={`relative aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer transition-all duration-300 ${
                     selectedCategory === category
@@ -249,6 +258,7 @@ export default function ShowcaseClient() {
             >
               <button
                 onClick={() => setSelectedProject(null)}
+                aria-label="Close project image"
                 className="absolute -top-12 right-0 p-2 text-white/70 hover:text-white transition-colors"
               >
                 <X className="w-8 h-8" />
@@ -275,6 +285,7 @@ export default function ShowcaseClient() {
                   </p>
                 </div>
 
+                <button type="button" aria-pressed={favorites.includes(selectedProject.id)} onClick={()=>toggleFavorite(selectedProject.id)} className="btn-secondary">{favorites.includes(selectedProject.id)?'Remove favorite':'Save project'}</button>
                 <Link
                   href="/contact#form"
                   onClick={() => setSelectedProject(null)}

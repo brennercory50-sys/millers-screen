@@ -1,0 +1,30 @@
+name: OMEGA isolated verification
+on:
+  push:
+    branches: [redesign/skill-library-v1]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_PUBLIC_PREVIEW_MODE: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pure logic tests (no external services)
+        run: node --experimental-strip-types --test tests/omega.test.mjs
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Type check
+        run: npm run typecheck
+      - name: Lint
+        if: success() || failure()
+        run: npm run lint
+      - name: Production build in preview mode
+        if: success() || failure()
+        run: npm run build

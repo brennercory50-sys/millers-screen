@@ -114,7 +114,7 @@ export default function HeroLeadForm() {
 
       <AnimatePresence>
         {status === 'error' && (
-          <motion.div
+          <motion.div role="alert"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -132,6 +132,8 @@ export default function HeroLeadForm() {
           <input
             type="text"
             name="fullName"
+            aria-label="Full name"
+            autoComplete="name"
             required
             value={formData.fullName}
             onChange={handleChange}
@@ -145,6 +147,7 @@ export default function HeroLeadForm() {
           <input
             type="tel"
             name="phone"
+            aria-label="Phone number"
             required
             value={formData.phone}
             onChange={handleChange}
@@ -159,6 +162,7 @@ export default function HeroLeadForm() {
           <input
             type="email"
             name="email"
+            aria-label="Email address"
             required
             value={formData.email}
             onChange={handleChange}
@@ -168,12 +172,14 @@ export default function HeroLeadForm() {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="relative">
             <MapPin className={iconBase} />
             <input
               type="text"
               name="zipCode"
+              aria-label="ZIP code"
+              autoComplete="postal-code"
               value={formData.zipCode}
               onChange={handleChange}
               className={inputBase}
@@ -184,6 +190,7 @@ export default function HeroLeadForm() {
             <ListChecks className={iconBase} />
             <select
               name="projectType"
+              aria-label="Project type"
               required
               value={formData.projectType}
               onChange={handleChange}

@@ -15,6 +15,7 @@ const quickLinks = [
   { label: 'Showcase', href: '/showcase' },
   { label: 'Resources', href: '/blog' },
   { label: 'Financing', href: '/financing' },
+  { label: 'Warranty', href: '/warranty' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
