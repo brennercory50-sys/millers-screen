@@ -46,7 +46,11 @@ export default function TeamCard({ member }: TeamCardProps) {
     <div
       ref={cardRef}
       onClick={handleClick}
-      className="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:ring-accent-red hover:shadow-lg hover:shadow-accent-red/20 w-full min-w-[140px] max-w-[200px] mx-auto"
+      role="button"
+      tabIndex={0}
+      aria-label={`View profile: ${member.name}`}
+      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleClick() } }}
+      className="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:ring-accent-red hover:shadow-lg hover:shadow-accent-red/20 w-full min-w-0 max-w-[200px] mx-auto"
       style={{
         background: 'linear-gradient(145deg, #1e1e1e, #161616)',
         border: '1px solid rgba(255,255,255,.06)',

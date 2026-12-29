@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function BlogIndexPage() {
   return (
-    <main className="bg-bg-0 min-h-screen pt-24 pb-20">
+    <div className="bg-bg-0 min-h-screen pt-24 pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center max-w-2xl mx-auto">
           <p className="text-accent-red font-bold text-xs sm:text-sm tracking-[3px] uppercase mb-3">Resources</p>
@@ -84,6 +84,6 @@ export default function BlogIndexPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

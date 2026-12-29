@@ -77,7 +77,7 @@ export default function BlogPostPage({ params }: PageProps) {
         />
       )}
 
-      <main className="bg-bg-0 min-h-screen pt-24 pb-20">
+      <div className="bg-bg-0 min-h-screen pt-24 pb-20">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/blog"
@@ -191,7 +191,7 @@ export default function BlogPostPage({ params }: PageProps) {
             </section>
           )}
         </article>
-      </main>
+      </div>
     </>
   )
 }

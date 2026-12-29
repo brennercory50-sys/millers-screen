@@ -5,14 +5,14 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: "Miller's Screen privacy policy. How we collect, use, and protect your information when you visit our website or request a quote.",
   alternates: { canonical: 'https://millersscreen.com/privacy' },
-  robots: { index: true, follow: true },
+  robots: { index: process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true', follow: process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true' },
 }
 
 export default function PrivacyPolicyPage() {
   const lastUpdated = 'May 5, 2026'
 
   return (
-    <main className="bg-bg-0 min-h-screen pt-24 pb-20">
+    <div className="bg-bg-0 min-h-screen pt-24 pb-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl md:text-5xl font-black text-text-primary mb-4">Privacy Policy</h1>
         <p className="text-muted text-sm mb-12">Last updated: {lastUpdated}</p>
@@ -93,6 +93,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

@@ -25,7 +25,7 @@ function TeamSection({ title, icon: Icon, members }: { title: TeamCategory; icon
         </div>
         <h3 className="text-lg md:text-xl font-bold text-text-primary uppercase tracking-wide leading-tight">{title}</h3>
       </div>
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-3 md:gap-5">
+      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-3 md:gap-5">
         {members.map((member) => (
           <TeamCard key={member.id} member={member} />
         ))}
