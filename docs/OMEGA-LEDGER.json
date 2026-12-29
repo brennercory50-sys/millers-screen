@@ -1,16 +1,17 @@
 {
   "protocol": "NXT OMEGA V10",
   "date": "2026-12-29",
-  "code_checkpoint": "e08929ec9586e00009c796f1bca16daff957f864",
+  "code_checkpoint": "7ab72427e9a395828857459c91eb377e59fe6fc4",
   "branch": "redesign/skill-library-v1",
   "scope": "Customer-facing Miller’s Screen site; no customer design studio, academy, payroll or workforce platform.",
   "counts": {
-    "IN PROGRESS": 46,
+    "IN PROGRESS": 41,
     "VERIFIED": 3,
-    "IMPLEMENTED": 16,
+    "IMPLEMENTED": 23,
     "BLOCKED": 25,
-    "NOT STARTED": 7,
-    "TESTING": 3
+    "NOT STARTED": 4,
+    "TESTING": 2,
+    "REPAIRING": 2
   },
   "tasks": [
     {
@@ -63,7 +64,7 @@
       "phase": "Brand identity and visual standard",
       "title": "Refine desktop mockup",
       "status": "IN PROGRESS",
-      "evidence": "Cinematic homepage source follows supplied direction; final rendered comparison pending.",
+      "evidence": "Actual failure screenshots inspected on earlier revision; homepage final screenshot/approval pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -72,7 +73,7 @@
       "phase": "Brand identity and visual standard",
       "title": "Refine mobile mockup",
       "status": "IN PROGRESS",
-      "evidence": "Responsive layout authored; actual visual review pending.",
+      "evidence": "320px real screenshot review revealed original logo contrast, team and MegaView overflow; fixes committed; retest pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -152,8 +153,8 @@
       "id": "M04.01",
       "phase": "Signature entrance",
       "title": "Original logo animation",
-      "status": "NOT STARTED",
-      "evidence": "Static existing logo retained; no completed animated identity.",
+      "status": "IMPLEMENTED",
+      "evidence": "Original /logo.png reveal in HomeHero with CSS animation; no blocking preloader.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -161,8 +162,8 @@
       "id": "M04.02",
       "phase": "Signature entrance",
       "title": "Aluminum assembly sequence",
-      "status": "NOT STARTED",
-      "evidence": "Requires designed animation.",
+      "status": "IN PROGRESS",
+      "evidence": "Decorative aluminum rails assemble around the existing logo; full dimensional assembly not implemented.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -170,8 +171,8 @@
       "id": "M04.03",
       "phase": "Signature entrance",
       "title": "Metal reflections and lighting",
-      "status": "IN PROGRESS",
-      "evidence": "CSS metallic styling; animated logo lighting not created.",
+      "status": "IMPLEMENTED",
+      "evidence": "CSS metallic rails and light sweep; visual approval pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -179,8 +180,8 @@
       "id": "M04.04",
       "phase": "Signature entrance",
       "title": "Nonblocking homepage reveal",
-      "status": "NOT STARTED",
-      "evidence": "Current hero loads directly; no entrance sequence claimed.",
+      "status": "IMPLEMENTED",
+      "evidence": "Homepage visible immediately; no modal or loading gate; runtime check pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -188,8 +189,8 @@
       "id": "M04.05",
       "phase": "Signature entrance",
       "title": "Reduced-motion and mobile entrance fallback",
-      "status": "IN PROGRESS",
-      "evidence": "Global reduced-motion CSS exists; entrance itself not built.",
+      "status": "IMPLEMENTED",
+      "evidence": "Reduced-motion media query disables logo sweep and rail animation; browser verification pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -287,8 +288,8 @@
       "id": "M07.01",
       "phase": "Advanced 3D",
       "title": "Representative 3D model",
-      "status": "IN PROGRESS",
-      "evidence": "Illustrative axonometric SVG is not true 3D or engineering model.",
+      "status": "IMPLEMENTED",
+      "evidence": "Normalized 3D-coordinate geometry with rotation and SVG projection in lib/enclosure-model.ts; test passed in run 52634928802; UI verification pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -297,7 +298,7 @@
       "phase": "Advanced 3D",
       "title": "Exploded structural components",
       "status": "IMPLEMENTED",
-      "evidence": "SVG range-controlled layer separation; browser evidence pending.",
+      "evidence": "Projected separated roof, screen, perimeter and gutter layers; pure geometry test passed.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -305,8 +306,8 @@
       "id": "M07.03",
       "phase": "Advanced 3D",
       "title": "Scroll-driven blueprint transformation",
-      "status": "IN PROGRESS",
-      "evidence": "Manual blueprint toggle only; scroll sequence not implemented.",
+      "status": "IMPLEMENTED",
+      "evidence": "Scroll-progress material reveal with explicit manual controls and reduced-motion fallback; rendered verification pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -324,7 +325,7 @@
       "phase": "Advanced 3D",
       "title": "Touch, keyboard and non-WebGL fallback",
       "status": "IN PROGRESS",
-      "evidence": "Native controls and SVG; multi-device interaction checks pending.",
+      "evidence": "Native rotation and explosion sliders; SVG requires no WebGL; interactive regression pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -359,8 +360,8 @@
       "id": "M08.04",
       "phase": "Materials",
       "title": "Gutters, beams, uprights and framing hotspots",
-      "status": "IN PROGRESS",
-      "evidence": "Component explainer partial; all requested components not confirmed.",
+      "status": "IMPLEMENTED",
+      "evidence": "Illustrative roof, uprights, screen, perimeter and gutters select and highlight model components; company technical validation pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -585,7 +586,7 @@
       "phase": "Heritage and team",
       "title": "Interactive biographies and galleries",
       "status": "IN PROGRESS",
-      "evidence": "Existing employee galleries retained; full behavior and identity checks pending.",
+      "evidence": "Existing team galleries retained; profile cards now keyboard-operable and narrow-screen min-width fixed; actual modal focus review pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -738,7 +739,7 @@
       "phase": "Mobile and accessibility",
       "title": "Test six viewport widths",
       "status": "TESTING",
-      "evidence": "Browser workflow authored; no completion claim until result observed.",
+      "evidence": "Prior run 52634928802: 22 passed, eight route failures and one timeout. Latest run 52635344615 testing all six widths.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -773,8 +774,8 @@
       "id": "M17.05",
       "phase": "Mobile and accessibility",
       "title": "Remove overflow and visual inconsistencies",
-      "status": "TESTING",
-      "evidence": "90 route/width overflow checks scheduled in CI; result pending.",
+      "status": "REPAIRING",
+      "evidence": "320/390px team min-width and MegaView horizontal motion identified; fixes committed. Retest not completed.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -873,7 +874,7 @@
       "phase": "Final audit and release",
       "title": "Complete desktop/mobile browser regression",
       "status": "TESTING",
-      "evidence": "GitHub Actions run 52634139601 in progress at checkpoint.",
+      "evidence": "Browser actually executed; previous failures documented; latest run 52635344615 still running.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -882,7 +883,7 @@
       "phase": "Final audit and release",
       "title": "Compare every page to approved references",
       "status": "BLOCKED",
-      "evidence": "Final reference approval and full screenshot review pending.",
+      "evidence": "Inspected actual prior About and MegaView screenshots, identified dark logo contrast; fixed. Final reference approval and full rendered review pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -890,8 +891,8 @@
       "id": "M20.03",
       "phase": "Final audit and release",
       "title": "Adversarial review and defect repair",
-      "status": "IN PROGRESS",
-      "evidence": "Privacy findings, lint and duplicate attribute corrected; final independent challenge incomplete.",
+      "status": "REPAIRING",
+      "evidence": "Two narrow-screen defects, nested landmarks, low contrast logo, screenshot network-idle timeout repaired in source; rerun pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },

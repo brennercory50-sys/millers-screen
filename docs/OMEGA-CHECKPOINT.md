@@ -1,36 +1,34 @@
-# OMEGA execution checkpoint
+# OMEGA execution checkpoint — 2026-12-29
 
-Code checkpoint: `e08929ec9586e00009c796f1bca16daff957f864` (8 commits since skill-library baseline). Main verified identical to `6618812f69b26f999712d18df89da7e6881536e6`. No deployment or database writes; no new paid service provisioned.
+Application checkpoint: `7ab72427e9a395828857459c91eb377e59fe6fc4`. 14 commits after original skill baseline; 49 files changed including two ledger/checkpoint files. Main independently compared identical to 6618812f69b26f999712d18df89da7e6881536e6. No deployment, production changes, database writes, or new paid services. Docs-only checkpoint updates do not trigger CI.
 
-## Task ledger
-
-- IN PROGRESS: 46
+## Status
+- IN PROGRESS: 41
 - VERIFIED: 3
-- IMPLEMENTED: 16
+- IMPLEMENTED: 23
 - BLOCKED: 25
-- NOT STARTED: 7
-- TESTING: 3
+- NOT STARTED: 4
+- TESTING: 2
+- REPAIRING: 2
+Verified full-roadmap completion: 3/100. Code implemented does not equal acceptance. Original approved scope excludes design studio, academy and internal workforce platform.
 
-Verified roadmap progress is 3 / 100, not a count of all code implemented. See OMEGA-LEDGER.json for individual evidence and gaps.
+## Verified tests and actual failures
+- Run 52634139601, code e08929e: 4 pure tests, npm ci, TypeScript, lint (no warnings/errors), production build 47 static pages passed. Chromium install failed on Ubuntu 26.04.
+- Run 52634557972: malformed workflow scalar, no jobs. Repaired in 44cd092; Ubuntu pinned to 24.04 and Playwright isolated from app dependencies.
+- Run 52634675776, code 44cd092: build/type/lint/unit/browser installation passed. Browser results 11 passed, 4 route failures (MegaView and About 320px overflow; Blog and Privacy duplicate main), 1 interactive-flow timeout waiting for networkidle. Artifact 18192594217 downloaded and About/MegaView failure screenshots inspected.
+- Run 52634928802, code 8336c87: 5 pure tests passed, including new rotation/explosion geometry test (finite, bounded projections); build, typecheck, lint, browser installation passed. Browser 22 passed, 8 route failures (same four pages at 320/390px), one timeout.
+- Repairs 781333b and 7ab7242: removed team-card hard min width; two-column small screen grid; keyboard-accessible profile; removed horizontal animation translations; removed nested main in blog index, blog post and privacy; preview privacy noindex; neutral light logo backing for authentic dark-lettered logo; DOM-ready screenshot waits with overflow diagnostics. Added rotation, storm and material UI checks.
+- Latest code run: https://github.com/brennercory50-sys/millers-screen/actions/runs/52635344615 . At checkpoint, unit tests, npm ci, typecheck and lint passed; build and browser results not yet confirmed. Do not declare green CI.
 
-## Evidence and recovery
+## Five audit layers — partial verification
+A Requirements: all 100 original tasks individually accounted for. Design studio excluded.
+B Technical: multiple clean builds/typechecks/lint runs; no full dependency audit or live integration verification; latest application gate open.
+C Adversarial: 5 pure tests passed for allowlist/privacy, pagination bounds, HTTPS URL validation, loan math, 3D projection bounds. Real lead delivery, idempotency, credentials, full security testing not verified.
+D UX: real Chromium tests and screenshots identified overflow, duplicate landmarks, low contrast logo, timeouts. Source repairs committed; full post-repair screenshot review and accessibility acceptance pending.
+E Completion challenge: no full final mockup approval, verified panoramic media, case studies, AI concierge, uploads, scheduling or private preview target. 3D geometry is an illustrative SVG projection, not an engineered model or interactive customer design studio. Structured self-review only, no independent agent capability used.
 
-- 41 source/test/config files differ from the skill baseline. Prior CI run 52632885628: four unit tests, locked install, typecheck and build passed; lint failed on five JSX apostrophe errors. Run 52633491078: unit tests and build passed; duplicate iframe attribute failed typecheck/lint; browser skipped. Corrective commit e08929e removed duplicate and added map title. Latest run 52634139601 still executing at checkpoint. Build settings skip lint/types internally, so independent gates must pass.
-- Repository skill instructions AGENTS.md, CLAUDE.md and registry read; relevant MS procedures used for scope, media, responsive UX, conversion, privacy, testing and release. Prior full library procedures recovered; no claim of passing every skill acceptance gate.
-- CompanyCam feed now fails closed without explicit approved project IDs; private project titles, addresses and coordinates not returned. Database and notification tests blocked: connected Supabase lacks Miller’s project; Railway has only separate Miller’s ONE services, excluded from this work. No credentials requested or printed.
+## Skills
+Registry, AGENTS.md and CLAUDE.md and all 30 skill procedures were recovered/read across the project conversation. Relevant procedures applied to recovery/scope, visual and responsive UI, media provenance, CompanyCam, conversion, privacy, code, performance and QA. Not all skill acceptance gates passed.
 
-## Five audit layers — interim, not final certification
-
-A Requirements: every roadmap task enumerated; unfinished features remain explicit.
-
-B Technical: source/CI review, build and typecheck gates, bounded API inputs, consent controls; dependency and live environment audits remain open.
-
-C Adversarial: publication deny-by-default, invalid pagination, unsafe URL and payment fixtures passed (4 tests); real integrations, injection and full failure conditions not verified.
-
-D UX: authored six-width browser suite and screenshots; no rendered final design certification at checkpoint.
-
-E Completion challenge: SVG is illustrative, not true 3D; no 360 tours, AI concierge, storage upload, case studies, live scheduling, or final visual approval. No independent agent available; structured review only.
-
-## Resume
-
-Check run 52634139601, inspect job logs and actual screenshot artifact if available; repair actual failures without suppressing checks. Then update ledger against evidence. Production release remains blocked by approval, credentials, media rights, full regression, and rollback readiness.
+## Resume boundary
+Inspect latest CI run and artifacts, fix observed failures, re-run and update ledger with evidence. Do not merge or deploy before owner approves exact visual reference, actual media/publication rights, verified live integration configuration, authorized preview target, all release gates and rollback readiness. Supabase project not present in connected account; Railway only separate Miller’s ONE projects found. Keep unrelated infrastructure untouched.
