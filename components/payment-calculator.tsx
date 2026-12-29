@@ -1,0 +1,11 @@
+'use client'
+import {useState} from 'react'
+import {calculatePayment} from '@/lib/payment'
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+export default function PaymentCalculator(){
+ const [amount,setAmount]=useState(''),[apr,setApr]=useState(''),[months,setMonths]=useState('60')
+ const p=Number(amount),r=Number(apr),m=Number(months)
+ const valid=amount.trim()!==''&&apr.trim()!==''&&p>0&&p<=1000000&&r>=0&&r<=100&&m>=1&&m<=360&&Number.isInteger(m)
+ const payment=valid?calculatePayment(p,r,m):NaN
+ return <section className="omega-section omega-steel"><div className="omega-shell omega-split"><div><p className="omega-kicker">Plan your budget</p><h2 className="omega-display omega-title">Explore <span>payments.</span></h2><p className="omega-intro">Enter your own hypothetical loan amount, annual interest rate and term. This calculator does not use actual lender offers or establish project pricing.</p></div><div className="card space-y-4"><label className="block">Loan amount ($)<input className="block w-full mt-2 p-3 bg-bg-0 border border-white/30 rounded-md text-text-primary min-h-[44px]" type="number" min="1" max="1000000" step="1" value={amount} onChange={e=>setAmount(e.target.value)}/></label><label className="block">Annual interest rate (%)<input className="block w-full mt-2 p-3 bg-bg-0 border border-white/30 rounded-md text-text-primary min-h-[44px]" type="number" min="0" max="100" step=".01" value={apr} onChange={e=>setApr(e.target.value)}/></label><label className="block">Term (months)<input className="block w-full mt-2 p-3 bg-bg-0 border border-white/30 rounded-md text-text-primary min-h-[44px]" type="number" min="1" max="360" step="1" value={months} onChange={e=>setMonths(e.target.value)}/></label><div aria-live="polite" className="border-t border-line pt-4">{Number.isFinite(payment)?<><p className="text-muted text-sm">Illustrative monthly payment</p><p className="text-3xl font-bold">{money.format(payment)}</p><p className="text-sm text-muted">Total payments: {money.format(payment*m)}</p></>:<p className="text-muted">Enter a valid amount, interest rate and term.</p>}</div><p className="omega-note">Fixed-rate amortization; excludes fees, taxes and deferred-interest terms. Not a financing offer. Actual terms require lender confirmation.</p></div></div></section>
+}

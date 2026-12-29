@@ -1,15 +1,16 @@
 import { Metadata } from 'next'
 import HeroSection from '@/components/hero-section'
 import CTABlock from '@/components/cta-block'
+import PaymentCalculator from '@/components/payment-calculator'
 import { Check, Zap, Shield, CreditCard, Calendar } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: "Financing Options for Screen Enclosures | Easy Payment Plans",
-  description: "Affordable financing options for your screen enclosure project. 0% interest for 18 months available. Get the outdoor space you want now and pay over time. Apply today.",
-  keywords: ['financing', 'payment plans', 'screen enclosure loan', 'pool enclosure financing', '0% interest', 'easy payments'],
+  description: "Affordable financing options for your screen enclosure project. Get the outdoor space you want now and pay over time. Apply today.",
+  keywords: ['financing', 'payment plans', 'screen enclosure loan', 'pool enclosure financing', 'easy payments'],
   openGraph: {
     title: "Financing Options | Miller's Screen",
-    description: "Affordable financing options for your screen enclosure project. 0% interest for 18 months available.",
+    description: "Affordable financing options for your screen enclosure project. Terms and approval depend on lender program.",
   },
 }
 
@@ -145,6 +146,7 @@ export default function FinancingPage() {
         </div>
       </section>
 
+      <PaymentCalculator />
       <CTABlock
         title="Want pricing first?"
         cta={{ label: 'Request an Estimate', href: '/contact#form' }}

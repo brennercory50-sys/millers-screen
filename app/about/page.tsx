@@ -134,6 +134,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="omega-section omega-steel"><div className="omega-shell"><p className="omega-kicker">The Miller family</p><h2 className="omega-display omega-title">A legacy of <span>craftsmanship.</span></h2><ol className="grid gap-5 mt-8 md:grid-cols-3"><li className="card"><h3 className="font-bold text-xl">The beginning</h3><p className="text-muted mt-3">Chip Miller founded the family business, creating the foundation for Miller’s Screen.</p></li><li className="card"><h3 className="font-bold text-xl">A family tradition</h3><p className="text-muted mt-3">The next generation continues the company’s work in aluminum construction and outdoor living.</p></li><li className="card"><h3 className="font-bold text-xl">Today</h3><p className="text-muted mt-3">Meet the people who carry the Miller family’s story forward.</p></li></ol></div></section>
       <TeamSectionClient />
 
       <section className="py-10 md:py-14 bg-bg-0">

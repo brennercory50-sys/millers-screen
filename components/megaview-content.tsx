@@ -6,6 +6,7 @@ import { Check, Award, Phone, ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useQuery } from '@tanstack/react-query'
 import FAQSection from '@/components/faq-section'
+import { ViewComparison } from './omega-experience'
 
 const STATIC_GALLERY = [
   { src: '/images/megaview-2.jpg', alt: 'MegaView pool enclosure at sunset' },
@@ -108,6 +109,7 @@ export default function MegaviewContent() {
         </div>
       </section>
 
+      <section className="omega-section omega-steel"><div className="omega-shell omega-split"><div><p className="omega-kicker">Compare the view</p><h2 className="omega-display omega-title">A different <span>perspective.</span></h2><p className="omega-intro">Explore representative examples of traditional and open-view enclosure designs.</p></div><ViewComparison/></div></section>
       {/* What You're Looking At */}
       <section className="py-16 md:py-24">
         <div className="section-container">

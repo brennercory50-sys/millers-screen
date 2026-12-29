@@ -38,6 +38,7 @@ const nextConfig = {
       {
         source: '/(.*)',
         headers: [
+          ...(process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true' ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] : []),
           {
             key: 'X-Content-Type-Options',
             value: 'nosniff',

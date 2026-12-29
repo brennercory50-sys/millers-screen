@@ -4,6 +4,7 @@ import { getSupabase } from '@/lib/supabase'
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: Request) {
+  if (process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true') return NextResponse.json({error:'Preview only'}, {status:503})
   const supabase = getSupabase()
   if (!supabase) {
     return NextResponse.json({ error: 'Database not configured' }, { status: 503 })
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex?.test?.(email)) {
+    if (email.length>254 || !emailRegex?.test?.(email)) {
       return NextResponse.json({ error: 'Invalid email format' }, { status: 400 })
     }
 
@@ -39,20 +40,23 @@ export async function POST(request: Request) {
       })
 
     if (insertError) {
-      console.error('Email signup insert error:', insertError)
+      console.error('Email signup insert failed')
+      return NextResponse.json({error:'Failed to save signup'}, {status:500})
     }
 
     try {
       const appUrl = process.env.NEXT_PUBLIC_SITE_URL ?? ''
-      const hostname = appUrl ? new URL(appUrl)?.hostname ?? 'millersscreen' : 'millersscreen'
+      let hostname = 'millersscreen.com'
+      try {if(appUrl) hostname=new URL(appUrl).hostname}catch{}
 
+      const escapedEmail = email.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
       const htmlBody = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0B0D10; color: #E9EEF5; padding: 20px;">
           <div style="border-bottom: 3px solid #B0161C; padding-bottom: 15px; margin-bottom: 20px;">
             <h2 style="color: #E9EEF5; margin: 0;">New Email Signup</h2>
           </div>
           <div style="background: #11151B; padding: 20px; border-radius: 8px;">
-            <p style="color: #E9EEF5; margin: 0;">Email: <a href="mailto:${email}" style="color: #B0161C;">${email}</a></p>
+            <p style="color: #E9EEF5; margin: 0;">Email: <a href="mailto:${escapedEmail}" style="color: #B0161C;">${escapedEmail}</a></p>
           </div>
           <p style="color: #A9B3C1; font-size: 12px; margin-top: 20px; text-align: center;">
             Submitted at: ${new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })}
@@ -62,6 +66,7 @@ export async function POST(request: Request) {
 
       await fetch('https://apps.abacus.ai/api/sendNotificationEmail', {
         method: 'POST',
+        signal: AbortSignal.timeout(8000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           deployment_token: process.env.ABACUSAI_API_KEY ?? '',
@@ -76,12 +81,12 @@ export async function POST(request: Request) {
         }),
       })
     } catch (emailError) {
-      console.error('Email notification failed:', emailError)
+      console.error('Signup notification failed; record remains saved')
     }
 
     return NextResponse.json({ success: true, message: 'Signed up successfully' })
   } catch (error) {
-    console.error('Email signup error:', error)
+    console.error('Email signup failed')
     return NextResponse.json({ error: 'Failed to sign up' }, { status: 500 })
   }
 }

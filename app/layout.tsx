@@ -31,11 +31,11 @@ export async function generateMetadata(): Promise<Metadata> {
     creator: "Miller's Screen",
     publisher: "Miller's Screen",
     robots: {
-      index: true,
-      follow: true,
+      index: process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true',
+      follow: process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true',
       googleBot: {
-        index: true,
-        follow: true,
+        index: process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true',
+        follow: process.env.NEXT_PUBLIC_PREVIEW_MODE !== 'true',
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
