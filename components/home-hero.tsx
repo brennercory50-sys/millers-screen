@@ -7,6 +7,7 @@ export default function HomeHero() {
    <Image src="/images/home-hero.jpg" alt="" fill priority sizes="100vw" className="omega-hero-photo"/>
    <div className="omega-shade"/>
    <div className="omega-shell omega-hero-copy">
+    <div className="omega-brand-entrance" aria-hidden="true"><span className="omega-brand-rail"/><Image src="/logo.png" alt="" width={140} height={40}/><span className="omega-brand-rail"/></div>
     <p className="omega-kicker">Custom aluminum construction · Volusia County</p>
     <h1 id="omega-hero-title" className="omega-display">Outdoor living <span>redefined.</span></h1>
     <p className="omega-intro">Custom pool enclosures, screen rooms, rescreening and repairs. Discover the possibilities for your Florida home.</p>

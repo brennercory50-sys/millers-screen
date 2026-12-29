@@ -1,5 +1,6 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { projectModel, type Part } from '@/lib/enclosure-model'
 import Image from 'next/image'
 
 export function ViewComparison(){
@@ -11,18 +12,28 @@ export function ViewComparison(){
   <div className="omega-compare-line" style={{left:position+'%'}} aria-hidden="true"/>
  </div><label className="omega-range-label" htmlFor="omega-compare">Compare views <span>{position}% traditional</span></label><input id="omega-compare" className="omega-range" type="range" min={0} max={100} value={position} onChange={e=>setPosition(Number(e.target.value))}/><p className="omega-note">Visual examples; project geometry and framing vary.</p></div>
 }
-const parts=[{name:'Roof framing',detail:'The roof framework supports the overhead screen system.'},{name:'Uprights',detail:'Vertical members connect the enclosure frame to its supporting structure.'},{name:'Screen panels',detail:'Screen mesh spans openings to provide an outdoor barrier.'},{name:'Perimeter framing',detail:'Perimeter members connect the enclosure around its footprint.'}]
+const parts:{id:Part,name:string,detail:string}[]=[{id:'roof',name:'Roof framing',detail:'The roof framework supports the overhead screen system.'},{id:'uprights',name:'Uprights',detail:'Vertical members connect the enclosure frame to its supporting structure.'},{id:'screen',name:'Screen panels',detail:'Screen mesh spans openings to provide an outdoor barrier.'},{id:'perimeter',name:'Perimeter framing',detail:'Perimeter members connect the enclosure around its footprint.'},{id:'gutters',name:'Gutters',detail:'Gutter systems direct water away where specified for a particular installation.'}]
 export function EnclosureExplainer(){
- const [explode,setExplode]=useState(0),[part,setPart]=useState(0),[night,setNight]=useState(false),[blueprint,setBlueprint]=useState(true)
- const shift=explode*.65,stroke=blueprint?'#94bad3':'#c5c9cd'
- return <div className="omega-lab"><div className={'omega-model '+(night?'omega-night':'')}>
-  <svg viewBox="0 0 620 380" role="img" aria-label="Illustrative axonometric enclosure with separated roof, upright, screen and perimeter layers">
-   <defs><pattern id="omega-mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7M0 0V7" fill="none" stroke="#9ab0c0" strokeWidth=".6" opacity=".55"/></pattern></defs>
-   <g fill="none" stroke="#50616e" strokeWidth="1" opacity=".45">{Array.from({length:11},(_,i)=><path key={i} d={'M'+(60+i*42)+' 315 l120 -68 M'+(100+i*38)+' 250 l130 70'}/>)}</g>
-   <g transform={'translate(0 '+shift*.48+')'} fill="#29323b" stroke={part===3?'#ff5a61':stroke} strokeWidth="4"><path d="M100 270L390 320 530 230 240 180Z"/></g>
-   <g transform={'translate('+(-shift*.7)+' 0)'} fill="url(#omega-mesh)" stroke={part===2?'#ff5a61':stroke} strokeWidth="2"><path d="M100 270V130L390 180V320Z"/><path d="M390 320V180L530 90V230Z"/></g>
-   <g fill="none" stroke={part===1?'#ff5a61':stroke} strokeWidth="5" strokeLinecap="round"><path d="M100 270V130M245 295V155M390 320V180M530 230V90M240 180V40M460 275V135"/></g>
-   <g transform={'translate(0 '+(-shift)+')'} fill={blueprint?'none':'#313d47'} fillOpacity=".7" stroke={part===0?'#ff5a61':stroke} strokeWidth="4"><path d="M100 130L390 180 530 90 240 40Z"/><path d="M100 130L165 56 455 106 390 180M240 40L305 10 595 60 530 90M165 56L305 10M455 106L595 60M245 155L310 81 450 35M460 135L525 83"/></g>
-  </svg></div><div className="omega-lab-controls"><div className="omega-actions"><button type="button" className="btn-secondary" aria-pressed={blueprint} onClick={()=>setBlueprint(v=>!v)}>{blueprint?'Blueprint view':'Material view'}</button><button type="button" className="btn-secondary" aria-pressed={night} onClick={()=>setNight(v=>!v)}>{night?'Night lighting':'Day lighting'}</button></div>
-  <label className="omega-range-label" htmlFor="omega-explode">Separate components <span>{explode}%</span></label><input id="omega-explode" className="omega-range" type="range" min={0} max={100} value={explode} onChange={e=>setExplode(Number(e.target.value))}/><div className="omega-parts">{parts.map((p,i)=><button key={p.name} type="button" aria-pressed={part===i} onClick={()=>setPart(i)}>{p.name}</button>)}</div><p aria-live="polite" className="omega-detail">{parts[part].detail}</p><p className="omega-note">Illustrative 2D projection of an enclosure. Not an engineered drawing or design configurator.</p></div></div>
+ const [explode,setExplode]=useState(0),[part,setPart]=useState<Part>('roof'),[night,setNight]=useState(false),[angle,setAngle]=useState(35),[mode,setMode]=useState<'scroll'|'blueprint'|'material'>('scroll'),[progress,setProgress]=useState(0)
+ const scene=useRef<HTMLDivElement>(null)
+ useEffect(()=>{
+  if(mode!=='scroll')return
+  const mq=window.matchMedia('(prefers-reduced-motion: reduce)')
+  let frame=0
+  const update=()=>{frame=0;if(!scene.current)return;const r=scene.current.getBoundingClientRect();setProgress(mq.matches?1:Math.max(0,Math.min(1,(window.innerHeight*.8-r.top)/(window.innerHeight*.65))))}
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)}
+  schedule();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);mq.addEventListener('change',schedule)
+  return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);mq.removeEventListener('change',schedule)}
+ },[mode])
+ const material=mode==='material'?1:mode==='blueprint'?0:progress
+ const projected=projectModel(angle,explode)
+ return <div className="omega-lab"><div ref={scene} className={'omega-model '+(night?'omega-night':'')}>
+  <svg viewBox="0 0 620 380" role="img" aria-label="Illustrative three-dimensional enclosure projection with rotatable geometry and separated components">
+   <defs><pattern id="omega-mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7M0 0V7" fill="none" stroke="#a7becd" strokeWidth=".65" opacity=".65"/></pattern><linearGradient id="omega-aluminum"><stop stopColor="#656f7b"/><stop offset=".48" stopColor="#e1e6eb"/><stop offset="1" stopColor="#86919c"/></linearGradient></defs>
+   <g opacity={1-material*.75} stroke="#91a9be" strokeWidth=".7">{Array.from({length:16},(_,i)=><path key={i} d={'M'+(i*42)+' 0V380 M0 '+i*25+'H620'} opacity=".16"/>)}</g>
+   {projected.faces.map((f,i)=><polygon key={'f'+i} points={f.points.map(p=>p.x+','+p.y).join(' ')} fill="url(#omega-mesh)" opacity={.22+material*.35} stroke={part==='screen'?'#ff5a61':'#7892a4'} strokeWidth={part==='screen'?2:1}/>)}
+   {projected.segments.map((s,i)=><line key={i} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} stroke={s.part===part?'#ff5a61':material>.5?'url(#omega-aluminum)':'#94bad3'} strokeWidth={s.part===part?4.5:2.3+material*1.3} strokeLinecap="round"/>)}
+  </svg></div><div className="omega-lab-controls"><div className="omega-actions">{(['scroll','blueprint','material'] as const).map(m=><button key={m} type="button" className="btn-secondary" aria-pressed={mode===m} onClick={()=>setMode(m)}>{m==='scroll'?'Scroll reveal':m==='blueprint'?'Blueprint view':'Material view'}</button>)}<button type="button" className="btn-secondary" aria-pressed={night} onClick={()=>setNight(v=>!v)}>{night?'Night lighting':'Day lighting'}</button></div>
+  <label className="omega-range-label" htmlFor="omega-angle">Rotate view <span>{angle}°</span></label><input id="omega-angle" className="omega-range" type="range" min={-180} max={180} value={angle} onChange={e=>setAngle(Number(e.target.value))}/>
+  <label className="omega-range-label" htmlFor="omega-explode">Separate components <span>{explode}%</span></label><input id="omega-explode" className="omega-range" type="range" min={0} max={100} value={explode} onChange={e=>setExplode(Number(e.target.value))}/><div className="omega-parts">{parts.map(p=><button key={p.id} type="button" aria-pressed={part===p.id} onClick={()=>setPart(p.id)}>{p.name}</button>)}</div><p aria-live="polite" className="omega-detail">{parts.find(p=>p.id===part)?.detail}</p><p className="omega-note">Illustrative rotatable 3D geometry rendered as SVG. Not engineered drawings, actual specifications, or a customer design configurator.</p></div></div>
 }

@@ -27,3 +27,15 @@ test('fixed rate amortization supports zero APR and known example',()=>{
  assert.ok(Math.abs(calculatePayment(10000,6,60)-193.328)<.01)
  for(const args of [[-1,1,1],[1,-1,1],[1,1,0],[1,1,2.5],[Infinity,1,1]]) assert.ok(Number.isNaN(calculatePayment(...args)))
 })
+
+import {projectModel} from '../lib/enclosure-model.ts'
+test('illustrative 3D model rotates, separates, and keeps finite projections',()=>{
+ const a=projectModel(35,0),b=projectModel(90,0),c=projectModel(35,100)
+ assert.ok(a.segments.length>20);assert.ok(a.faces.length>=4)
+ assert.notDeepEqual(a,b);assert.notDeepEqual(a,c)
+ for(const angle of [-180,-90,0,35,90,180,NaN])for(const explosion of [-1,0,50,100,101,NaN]){
+  const m=projectModel(angle,explosion)
+  assert.equal(m.segments.length,a.segments.length)
+  for(const s of m.segments)for(const p of [s.a,s.b]){assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y));assert.ok(p.x>=0&&p.x<=620&&p.y>=0&&p.y<=380)}
+ }
+})
