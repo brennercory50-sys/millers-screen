@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import HeroSection from '@/components/hero-section'
 import CTABlock from '@/components/cta-block'
 import FAQSection from '@/components/faq-section'
+import StormGuide from '@/components/storm-guide'
 import Link from 'next/link'
 import { ArrowRight, Check, Wrench, Shield, Clock, AlertTriangle } from 'lucide-react'
 
@@ -237,6 +238,7 @@ export default function RepairPage() {
         </div>
       </section>
 
+      <StormGuide />
       <FAQSection faqs={repairFaqs} />
 
       {/* Related Services */}

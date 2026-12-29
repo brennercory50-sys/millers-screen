@@ -4,7 +4,7 @@ import { useState, useRef } from 'react'
 import { Send, CheckCircle, AlertCircle, Phone, Clock } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { toast } from 'sonner'
-import { LEAD_PROJECT_TYPES } from '@/lib/validations'
+import { LEAD_PROJECT_TYPES, LEAD_TIMELINES } from '@/lib/validations'
 import { track, getStoredUtm } from '@/lib/analytics'
 
 export default function LeadForm() {
@@ -15,6 +15,8 @@ export default function LeadForm() {
     projectType: '',
     city: '',
     message: '',
+    timeline: '',
+    condition: '',
   })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -42,7 +44,8 @@ export default function LeadForm() {
       email: formData.email.trim(),
       projectType: formData.projectType,
       city: formData.city.trim(),
-      message: formData.message.trim(),
+      message: [formData.condition ? 'Existing condition: '+formData.condition : '', formData.message.trim()].filter(Boolean).join('\n').slice(0,2000),
+      timeline: formData.timeline,
       source: 'contact_form',
       utm: getStoredUtm(),
     }
@@ -69,13 +72,18 @@ export default function LeadForm() {
       })
       toast.success("Quote request sent! The team will review your request.")
       setStatus('success')
-      setFormData({ fullName: '', phone: '', email: '', projectType: '', city: '', message: '' })
+      setFormData({ fullName: '', phone: '', email: '', projectType: '', city: '', message: '', timeline: '', condition: '' })
     } catch (error) {
       setStatus('error')
       setErrorMessage(error instanceof Error ? error.message : 'Something went wrong')
     }
   }
 
+  const downloadSummary=()=>{
+    const summary=['MILLER’S SCREEN — PROJECT INQUIRY SUMMARY','Not an estimate or a confirmed appointment.','Project: '+(formData.projectType||'Not selected'),'City: '+formData.city,'Timeline: '+formData.timeline,'Condition: '+formData.condition,'Notes: '+formData.message].join('\n')
+    const url=URL.createObjectURL(new Blob([summary],{type:'text/plain;charset=utf-8'}))
+    const link=document.createElement('a');link.href=url;link.download='millers-project-summary.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
   if (status === 'success') {
     return (
       <motion.div
@@ -114,7 +122,7 @@ export default function LeadForm() {
       
       <AnimatePresence>
         {status === 'error' && (
-          <motion.div
+          <motion.div role="alert"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -213,6 +221,8 @@ export default function LeadForm() {
           </div>
         </div>
 
+        <div><label htmlFor="timeline" className="block text-sm text-muted mb-1">When would you like to start? (optional)</label><select id="timeline" name="timeline" value={formData.timeline} onChange={handleChange} className="w-full px-4 py-3 bg-bg-1 text-text-primary rounded-md border border-line"><option value="">Choose timing</option>{LEAD_TIMELINES.map(t=><option key={t} value={t}>{t}</option>)}</select></div>
+        {(formData.projectType==='Repair'||formData.projectType==='Rescreen')&&<div><label htmlFor="condition" className="block text-sm text-muted mb-1">What needs attention?</label><select id="condition" name="condition" value={formData.condition} onChange={handleChange} className="w-full px-4 py-3 bg-bg-1 text-text-primary rounded-md border border-line"><option value="">Select condition</option><option>Torn screen panels</option><option>Damaged framing</option><option>Door or hardware</option><option>Storm damage</option><option>Not sure</option></select></div>}
         <div>
           <label htmlFor="message" className="block text-sm font-medium text-muted mb-1">
             Tell us about your project <span className="text-muted">(optional)</span>
@@ -221,6 +231,7 @@ export default function LeadForm() {
             id="message"
             name="message"
             rows={3}
+            maxLength={1800}
             value={formData.message}
             onChange={handleChange}
             className="w-full px-4 py-3 bg-bg-1 text-text-primary rounded-md border border-line focus:border-accent-red focus:outline-none transition-colors resize-none"
@@ -246,6 +257,7 @@ export default function LeadForm() {
           )}
         </button>
 
+        <button type="button" onClick={downloadSummary} className="w-full btn-secondary">Download inquiry summary</button>
         <p className="text-xs text-muted text-center">
           By submitting this form, you agree to be contacted about your quote request.
         </p>

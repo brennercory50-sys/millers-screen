@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import HeroSection from '@/components/hero-section'
 import CTABlock from '@/components/cta-block'
 import FAQSection from '@/components/faq-section'
+import MaterialLab from '@/components/material-lab'
 import { generateFAQSchema } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -179,6 +180,7 @@ export default function RescreenPage() {
         </div>
       </section>
 
+      <MaterialLab />
       <FAQSection faqs={rescreenFaqs} />
 
       <CTABlock

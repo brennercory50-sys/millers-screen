@@ -10,9 +10,9 @@ const testimonials = [
     location: "Volusia County"
   },
   {
-    quote: "This past September, Miller's Screen completed the expanded screen enclosure at 274 Compass Rose Drive. My wife and I wish to complement the staff and crew. Nate and Chris did an outstanding job of not only doing meticulous work during the installation, but they also left the worksite completely void of any loose debris. Additionally, Mark was very cooperative regarding the scheduling and follow-up of the installation. I am very happy to highly recommend Miller's Screen and would be pleased to serve as a reference for prospective customers.",
+    quote: "This past September, Miller's Screen completed the expanded screen enclosure at our home. My wife and I wish to complement the staff and crew. Nate and Chris did an outstanding job of not only doing meticulous work during the installation, but they also left the worksite completely void of any loose debris. Additionally, Mark was very cooperative regarding the scheduling and follow-up of the installation. I am very happy to highly recommend Miller's Screen and would be pleased to serve as a reference for prospective customers.",
     author: "Joe Halasz",
-    location: "274 Compass Rose Drive, Daytona Beach, FL 32124"
+    location: "Daytona Beach, FL"
   },
   {
     quote: "Miller's Screen is the only company in Volusia County offering the Megaview Extrusions Enclosure Solution. They are a family-owned and operated business with over 40 years of experience in the aluminum construction business. Superior quality, excellent service, and above all else, integrity!",
@@ -42,12 +42,12 @@ export default function TestimonialsSection() {
   }, [])
 
   useEffect(() => {
-    if (isPaused) return
+    if (isPaused || !isVisible || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % testimonials.length)
     }, 4000)
     return () => clearInterval(timer)
-  }, [isPaused])
+  }, [isPaused,isVisible])
 
   const next = () => {
     setCurrent((prev) => (prev + 1) % testimonials.length)
