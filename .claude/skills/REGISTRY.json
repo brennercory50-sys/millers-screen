@@ -1,0 +1,336 @@
+{
+  "version": "1.0.0",
+  "project": "Miller's Screen public website",
+  "canonical_root": ".claude/skills",
+  "scope": "Customer-facing website and supporting integrations only; academy, training, payroll and workforce management excluded.",
+  "skills": [
+    {
+      "id": "MS-01",
+      "name": "project-discovery",
+      "title": "Project discovery",
+      "trigger": "Before any substantive task or branch selection.",
+      "path": "project-discovery/SKILL.md",
+      "dependencies": []
+    },
+    {
+      "id": "MS-02",
+      "name": "scope-guard",
+      "title": "Scope and approval guard",
+      "trigger": "Before any change, release or external action.",
+      "path": "scope-guard/SKILL.md",
+      "dependencies": [
+        "project-discovery"
+      ]
+    },
+    {
+      "id": "MS-03",
+      "name": "baseline-capture",
+      "title": "Baseline and preservation",
+      "trigger": "Before redesign, dependency migration or refactor.",
+      "path": "baseline-capture/SKILL.md",
+      "dependencies": [
+        "project-discovery",
+        "scope-guard"
+      ]
+    },
+    {
+      "id": "MS-04",
+      "name": "evidence-continuity",
+      "title": "Evidence and continuity",
+      "trigger": "At start, checkpoint and completion of substantive work.",
+      "path": "evidence-continuity/SKILL.md",
+      "dependencies": [
+        "project-discovery"
+      ]
+    },
+    {
+      "id": "MS-05",
+      "name": "visual-art-direction",
+      "title": "Premium visual art direction",
+      "trigger": "For page design, redesign concepts or visual reviews.",
+      "path": "visual-art-direction/SKILL.md",
+      "dependencies": [
+        "baseline-capture"
+      ]
+    },
+    {
+      "id": "MS-06",
+      "name": "typography-layout",
+      "title": "Typography and layout system",
+      "trigger": "For headings, sections, spacing and components.",
+      "path": "typography-layout/SKILL.md",
+      "dependencies": [
+        "visual-art-direction"
+      ]
+    },
+    {
+      "id": "MS-07",
+      "name": "cinematic-hero",
+      "title": "Cinematic hero composition",
+      "trigger": "For landing-page heroes and flagship sections.",
+      "path": "cinematic-hero/SKILL.md",
+      "dependencies": [
+        "visual-art-direction",
+        "authentic-media"
+      ]
+    },
+    {
+      "id": "MS-08",
+      "name": "motion-interaction",
+      "title": "Motion and microinteraction",
+      "trigger": "For animation, loading sequences, transitions or scroll effects.",
+      "path": "motion-interaction/SKILL.md",
+      "dependencies": [
+        "visual-art-direction",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "MS-09",
+      "name": "interactive-3d",
+      "title": "3D enclosure experiences",
+      "trigger": "For visualizers, WebGL or dimensional product demonstrations.",
+      "path": "interactive-3d/SKILL.md",
+      "dependencies": [
+        "visual-art-direction",
+        "authentic-media",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "MS-10",
+      "name": "responsive-mobile",
+      "title": "Responsive mobile design",
+      "trigger": "For all new or altered public routes.",
+      "path": "responsive-mobile/SKILL.md",
+      "dependencies": [
+        "typography-layout",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "MS-11",
+      "name": "brand-legacy",
+      "title": "Brand and company legacy",
+      "trigger": "For logo, history, about page or public claims.",
+      "path": "brand-legacy/SKILL.md",
+      "dependencies": [
+        "scope-guard",
+        "evidence-continuity"
+      ]
+    },
+    {
+      "id": "MS-12",
+      "name": "team-integrity",
+      "title": "Team identity and gallery integrity",
+      "trigger": "For team pages, portraits, biographies or roster changes.",
+      "path": "team-integrity/SKILL.md",
+      "dependencies": [
+        "brand-legacy",
+        "authentic-media"
+      ]
+    },
+    {
+      "id": "MS-13",
+      "name": "authentic-media",
+      "title": "Authentic media provenance",
+      "trigger": "Before using photographs, videos, logos or generated imagery.",
+      "path": "authentic-media/SKILL.md",
+      "dependencies": [
+        "scope-guard",
+        "evidence-continuity"
+      ]
+    },
+    {
+      "id": "MS-14",
+      "name": "companycam-integration",
+      "title": "CompanyCam integration",
+      "trigger": "For gallery API, project ingestion or synchronization.",
+      "path": "companycam-integration/SKILL.md",
+      "dependencies": [
+        "authentic-media",
+        "api-reliability",
+        "data-security"
+      ]
+    },
+    {
+      "id": "MS-15",
+      "name": "project-gallery",
+      "title": "Project gallery and showcase",
+      "trigger": "For project cards, carousels, jobs or lightboxes.",
+      "path": "project-gallery/SKILL.md",
+      "dependencies": [
+        "authentic-media",
+        "responsive-mobile"
+      ]
+    },
+    {
+      "id": "MS-16",
+      "name": "service-architecture",
+      "title": "Service information architecture",
+      "trigger": "For navigation, service routes, financing and warranty content.",
+      "path": "service-architecture/SKILL.md",
+      "dependencies": [
+        "baseline-capture",
+        "brand-legacy"
+      ]
+    },
+    {
+      "id": "MS-17",
+      "name": "megaview-experience",
+      "title": "MegaView flagship experience",
+      "trigger": "For MegaView page, comparison or visualizer.",
+      "path": "megaview-experience/SKILL.md",
+      "dependencies": [
+        "service-architecture",
+        "authentic-media"
+      ]
+    },
+    {
+      "id": "MS-18",
+      "name": "lead-conversion",
+      "title": "Lead capture and conversion",
+      "trigger": "For quote forms, contact CTAs or customer funnels.",
+      "path": "lead-conversion/SKILL.md",
+      "dependencies": [
+        "service-architecture",
+        "api-reliability",
+        "data-security"
+      ]
+    },
+    {
+      "id": "MS-19",
+      "name": "ai-sales-assistant",
+      "title": "Grounded AI sales assistant",
+      "trigger": "For public chatbot or quote guidance.",
+      "path": "ai-sales-assistant/SKILL.md",
+      "dependencies": [
+        "service-architecture",
+        "lead-conversion",
+        "data-security"
+      ]
+    },
+    {
+      "id": "MS-20",
+      "name": "local-search",
+      "title": "Local SEO and discoverability",
+      "trigger": "For content, metadata, structured data or URL changes.",
+      "path": "local-search/SKILL.md",
+      "dependencies": [
+        "service-architecture",
+        "brand-legacy"
+      ]
+    },
+    {
+      "id": "MS-21",
+      "name": "nextjs-engineering",
+      "title": "Next.js architecture and maintainability",
+      "trigger": "For code, framework changes or component refactors.",
+      "path": "nextjs-engineering/SKILL.md",
+      "dependencies": [
+        "baseline-capture",
+        "scope-guard"
+      ]
+    },
+    {
+      "id": "MS-22",
+      "name": "api-reliability",
+      "title": "API resilience and observability",
+      "trigger": "For server routes, webhooks, forms or third-party APIs.",
+      "path": "api-reliability/SKILL.md",
+      "dependencies": [
+        "nextjs-engineering",
+        "data-security"
+      ]
+    },
+    {
+      "id": "MS-23",
+      "name": "data-security",
+      "title": "Secrets and data protection",
+      "trigger": "For any integration, form, data access or configuration.",
+      "path": "data-security/SKILL.md",
+      "dependencies": [
+        "scope-guard"
+      ]
+    },
+    {
+      "id": "MS-24",
+      "name": "auth-admin-privacy",
+      "title": "Admin authorization and privacy",
+      "trigger": "For auth, lead administration or private data.",
+      "path": "auth-admin-privacy/SKILL.md",
+      "dependencies": [
+        "data-security",
+        "nextjs-engineering"
+      ]
+    },
+    {
+      "id": "MS-25",
+      "name": "web-performance",
+      "title": "Performance and media optimization",
+      "trigger": "For new pages, media, animations or dependency changes.",
+      "path": "web-performance/SKILL.md",
+      "dependencies": [
+        "nextjs-engineering",
+        "authentic-media"
+      ]
+    },
+    {
+      "id": "MS-26",
+      "name": "accessibility",
+      "title": "Accessibility and inclusive interaction",
+      "trigger": "For all public UI and interactive features.",
+      "path": "accessibility/SKILL.md",
+      "dependencies": [
+        "scope-guard"
+      ]
+    },
+    {
+      "id": "MS-27",
+      "name": "browser-visual-qa",
+      "title": "Browser and visual acceptance",
+      "trigger": "For any public UI change before review.",
+      "path": "browser-visual-qa/SKILL.md",
+      "dependencies": [
+        "responsive-mobile",
+        "accessibility",
+        "web-performance"
+      ]
+    },
+    {
+      "id": "MS-28",
+      "name": "regression-testing",
+      "title": "Functional regression testing",
+      "trigger": "Before acceptance of any implementation.",
+      "path": "regression-testing/SKILL.md",
+      "dependencies": [
+        "baseline-capture",
+        "nextjs-engineering"
+      ]
+    },
+    {
+      "id": "MS-29",
+      "name": "adversarial-audit",
+      "title": "Independent adversarial review",
+      "trigger": "Before final delivery or release recommendation.",
+      "path": "adversarial-audit/SKILL.md",
+      "dependencies": [
+        "browser-visual-qa",
+        "regression-testing",
+        "data-security",
+        "evidence-continuity"
+      ]
+    },
+    {
+      "id": "MS-30",
+      "name": "release-rollback",
+      "title": "Release gates and rollback",
+      "trigger": "Before merge or deployment, and after authorized release.",
+      "path": "release-rollback/SKILL.md",
+      "dependencies": [
+        "adversarial-audit",
+        "scope-guard"
+      ]
+    }
+  ]
+}

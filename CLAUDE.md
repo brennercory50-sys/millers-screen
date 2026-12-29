@@ -19,3 +19,6 @@
 
 ## Deployment
 - GitHub → Railway (auto-deploys)
+
+## Project skill library (V1.0)
+Read `AGENTS.md` and `.claude/skills/REGISTRY.json` before substantive work. Apply the selected complete SKILL.md procedures and transitive dependencies, follow their acceptance gates and document evidence. The production boundary in AGENTS.md supersedes any implication that automatic deployment is authorized. Website-only scope; no academy, training, payroll or workforce system.
