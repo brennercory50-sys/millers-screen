@@ -58,14 +58,14 @@ export default function AboutPage() {
                 The Name in Florida Aluminum Construction
               </h2>
               <p className="text-muted text-lg leading-relaxed mb-5">
-                Miller's Screen & Repair has been family-owned and family-run since 1984. 
+                Miller&apos;s Screen & Repair has been family-owned and family-run since 1984. 
                 We take pride in being personally involved in every aspect of your project from 
                 start to finish. Our install team and office staff work as one united team to 
                 deliver the best experience and the best results for our customers.
               </p>
               <p className="text-muted text-lg leading-relaxed">
                 From screen pool enclosures to custom screen rooms, concrete work to pavers — 
-                we bring decades of experience to every build. We don't subcontract. 
+                we bring decades of experience to every build. We don&apos;t subcontract. 
                 We do it all in-house, and we stand behind our work.
               </p>
             </div>

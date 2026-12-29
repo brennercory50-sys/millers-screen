@@ -21,7 +21,7 @@ function MapContent({ locations }: { locations: JobLocation[] }) {
   }, [])
 
   useEffect(() => {
-    if (!L || map) return
+    if (!L) return
 
     const mapInstance = L.map('job-map').setView([29.0, -81.0], 8)
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -54,12 +54,14 @@ function MapContent({ locations }: { locations: JobLocation[] }) {
       iconAnchor: [40, 15],
     })
 
-    locations.forEach((location) => {
+    const markers = locations.map((location) => {
       const marker = L.marker([location.latitude, location.longitude], { icon }).addTo(map)
       marker.on('click', () => {
         setSelectedLocation(location)
       })
+      return marker
     })
+    return () => markers.forEach(marker => marker.remove())
   }, [L, map, locations])
 
   if (!L) {

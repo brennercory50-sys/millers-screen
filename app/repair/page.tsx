@@ -225,7 +225,7 @@ export default function RepairPage() {
             Need Repairs Done Right?
           </h2>
           <p className="text-white/80 mb-6 max-w-xl mx-auto">
-            We'll assess the damage and give you an honest recommendation - repair if possible, replacement if needed.
+            We&apos;ll assess the damage and give you an honest recommendation - repair if possible, replacement if needed.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/contact#form" className="bg-white text-accent-red font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors inline-flex items-center justify-center">

@@ -167,7 +167,7 @@ export default function RescreenPage() {
             Need Screens Replaced?
           </h2>
           <p className="text-white/80 mb-6 max-w-xl mx-auto">
-            Whether it's general wear and tear or storm damage, we'll get your enclosure looking like new.
+            Whether it&apos;s general wear and tear or storm damage, we&apos;ll get your enclosure looking like new.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="/contact#form" className="bg-white text-accent-red font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors inline-flex items-center justify-center">
