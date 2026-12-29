@@ -1,0 +1,917 @@
+{
+  "protocol": "NXT OMEGA V10",
+  "date": "2026-12-29",
+  "code_checkpoint": "e08929ec9586e00009c796f1bca16daff957f864",
+  "branch": "redesign/skill-library-v1",
+  "scope": "Customer-facing Miller’s Screen site; no customer design studio, academy, payroll or workforce platform.",
+  "counts": {
+    "IN PROGRESS": 46,
+    "VERIFIED": 3,
+    "IMPLEMENTED": 16,
+    "BLOCKED": 25,
+    "NOT STARTED": 7,
+    "TESTING": 3
+  },
+  "tasks": [
+    {
+      "id": "M01.01",
+      "phase": "Project intelligence and recovery",
+      "title": "Audit three repositories",
+      "status": "IN PROGRESS",
+      "evidence": "Repository inventory; main website source inspected; excluded timesheet not modified.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M01.02",
+      "phase": "Project intelligence and recovery",
+      "title": "Recover historical requirements",
+      "status": "IN PROGRESS",
+      "evidence": "Recovered conversation context, existing roadmap and mounted archive; exhaustive historic search not established.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M01.03",
+      "phase": "Project intelligence and recovery",
+      "title": "Inventory photos, videos, logos and team",
+      "status": "VERIFIED",
+      "evidence": "Tree inventory: 154 media paths, including 78 team media; inventory only, not usage rights.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M01.04",
+      "phase": "Project intelligence and recovery",
+      "title": "Document routes, components, APIs and integrations",
+      "status": "VERIFIED",
+      "evidence": "Source tree and CI build route list inspected; 20 page templates and seven API route files.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M01.05",
+      "phase": "Project intelligence and recovery",
+      "title": "Protect baseline and isolate branch",
+      "status": "VERIFIED",
+      "evidence": "Main compare identical to 6618812f; eight implementation commits on redesign branch.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M02.01",
+      "phase": "Brand identity and visual standard",
+      "title": "Refine desktop mockup",
+      "status": "IN PROGRESS",
+      "evidence": "Cinematic homepage source follows supplied direction; final rendered comparison pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M02.02",
+      "phase": "Brand identity and visual standard",
+      "title": "Refine mobile mockup",
+      "status": "IN PROGRESS",
+      "evidence": "Responsive layout authored; actual visual review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M02.03",
+      "phase": "Brand identity and visual standard",
+      "title": "Approve colors, type and material system",
+      "status": "IN PROGRESS",
+      "evidence": "Graphite/red/aluminum styling implemented; final human approval not given.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M02.04",
+      "phase": "Brand identity and visual standard",
+      "title": "Create textures, shadows and dimension",
+      "status": "IMPLEMENTED",
+      "evidence": "Shared CSS treatments and image overlays; visual quality gate pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M02.05",
+      "phase": "Brand identity and visual standard",
+      "title": "Establish visual reference standard",
+      "status": "BLOCKED",
+      "evidence": "Latest supplied reference is almost perfect, not final approval; authentic photo replacement review required.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M03.01",
+      "phase": "Global website architecture",
+      "title": "Rebuild shared layout and navigation",
+      "status": "IMPLEMENTED",
+      "evidence": "app/layout.tsx and header.tsx; browser regression pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M03.02",
+      "phase": "Global website architecture",
+      "title": "Premium mobile menu",
+      "status": "IMPLEMENTED",
+      "evidence": "Responsive navigation; browser interaction verification pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M03.03",
+      "phase": "Global website architecture",
+      "title": "Shared buttons, cards and interactive elements",
+      "status": "IMPLEMENTED",
+      "evidence": "Global omega CSS; visual and accessibility checks pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M03.04",
+      "phase": "Global website architecture",
+      "title": "Footer, contact and service navigation",
+      "status": "IMPLEMENTED",
+      "evidence": "Footer warranty link and header service/project links; link checks pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M03.05",
+      "phase": "Global website architecture",
+      "title": "Preserve URLs and redirects",
+      "status": "IN PROGRESS",
+      "evidence": "Existing routes retained; exhaustive historical URL/redirect audit pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M04.01",
+      "phase": "Signature entrance",
+      "title": "Original logo animation",
+      "status": "NOT STARTED",
+      "evidence": "Static existing logo retained; no completed animated identity.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M04.02",
+      "phase": "Signature entrance",
+      "title": "Aluminum assembly sequence",
+      "status": "NOT STARTED",
+      "evidence": "Requires designed animation.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M04.03",
+      "phase": "Signature entrance",
+      "title": "Metal reflections and lighting",
+      "status": "IN PROGRESS",
+      "evidence": "CSS metallic styling; animated logo lighting not created.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M04.04",
+      "phase": "Signature entrance",
+      "title": "Nonblocking homepage reveal",
+      "status": "NOT STARTED",
+      "evidence": "Current hero loads directly; no entrance sequence claimed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M04.05",
+      "phase": "Signature entrance",
+      "title": "Reduced-motion and mobile entrance fallback",
+      "status": "IN PROGRESS",
+      "evidence": "Global reduced-motion CSS exists; entrance itself not built.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M05.01",
+      "phase": "Cinematic homepage",
+      "title": "Full-screen hero using approved photography",
+      "status": "IN PROGRESS",
+      "evidence": "Existing repository poster replaces autoplay video; asset approval and render review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M05.02",
+      "phase": "Cinematic homepage",
+      "title": "Dimensional headlines and quote buttons",
+      "status": "IMPLEMENTED",
+      "evidence": "HomeHero and omega sections; screenshot review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M05.03",
+      "phase": "Cinematic homepage",
+      "title": "Verified credentials and trust indicators",
+      "status": "BLOCKED",
+      "evidence": "Existing trust components retained; company claims require confirmation.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M05.04",
+      "phase": "Cinematic homepage",
+      "title": "Connect MegaView, services, projects and heritage",
+      "status": "IMPLEMENTED",
+      "evidence": "app/page.tsx and omega-home.tsx.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M05.05",
+      "phase": "Cinematic homepage",
+      "title": "Final quote request section",
+      "status": "IMPLEMENTED",
+      "evidence": "Existing HeroLeadForm retained in redesigned section; live delivery not tested.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M06.01",
+      "phase": "MegaView flagship",
+      "title": "Premium MegaView page",
+      "status": "IN PROGRESS",
+      "evidence": "Existing page enhanced with comparison; full visual refinement pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M06.02",
+      "phase": "MegaView flagship",
+      "title": "Interactive standard versus MegaView comparison",
+      "status": "IMPLEMENTED",
+      "evidence": "ViewComparison and local existing assets; browser test added.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M06.03",
+      "phase": "MegaView flagship",
+      "title": "Approved panoramic project photos",
+      "status": "BLOCKED",
+      "evidence": "No approval or new panoramas available.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M06.04",
+      "phase": "MegaView flagship",
+      "title": "Aluminum details and hotspots",
+      "status": "IN PROGRESS",
+      "evidence": "Standalone representative component explainer; product-specific verified hotspots missing.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M06.05",
+      "phase": "MegaView flagship",
+      "title": "Validate technical claims and consultation links",
+      "status": "BLOCKED",
+      "evidence": "Owner-approved product specifications and claim review required.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M07.01",
+      "phase": "Advanced 3D",
+      "title": "Representative 3D model",
+      "status": "IN PROGRESS",
+      "evidence": "Illustrative axonometric SVG is not true 3D or engineering model.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M07.02",
+      "phase": "Advanced 3D",
+      "title": "Exploded structural components",
+      "status": "IMPLEMENTED",
+      "evidence": "SVG range-controlled layer separation; browser evidence pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M07.03",
+      "phase": "Advanced 3D",
+      "title": "Scroll-driven blueprint transformation",
+      "status": "IN PROGRESS",
+      "evidence": "Manual blueprint toggle only; scroll sequence not implemented.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M07.04",
+      "phase": "Advanced 3D",
+      "title": "Day-to-night lighting demonstration",
+      "status": "IMPLEMENTED",
+      "evidence": "Illustrative scene state; real photoreal transition not claimed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M07.05",
+      "phase": "Advanced 3D",
+      "title": "Touch, keyboard and non-WebGL fallback",
+      "status": "IN PROGRESS",
+      "evidence": "Native controls and SVG; multi-device interaction checks pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M08.01",
+      "phase": "Materials",
+      "title": "Approved aluminum samples",
+      "status": "BLOCKED",
+      "evidence": "Actual samples and permissions unavailable.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M08.02",
+      "phase": "Materials",
+      "title": "Magnified mesh demonstrations",
+      "status": "IMPLEMENTED",
+      "evidence": "MaterialLab visual SVG pattern comparison; explicitly illustrative.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M08.03",
+      "phase": "Materials",
+      "title": "Compare approved materials",
+      "status": "BLOCKED",
+      "evidence": "Generic patterns only; exact stocked products not verified.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M08.04",
+      "phase": "Materials",
+      "title": "Gutters, beams, uprights and framing hotspots",
+      "status": "IN PROGRESS",
+      "evidence": "Component explainer partial; all requested components not confirmed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M08.05",
+      "phase": "Materials",
+      "title": "Approved benefits and maintenance information",
+      "status": "BLOCKED",
+      "evidence": "Requires company-approved product documentation.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M09.01",
+      "phase": "Service pages",
+      "title": "Pool enclosure redesign",
+      "status": "IN PROGRESS",
+      "evidence": "Shared redesigned hero; page-specific refinement pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M09.02",
+      "phase": "Service pages",
+      "title": "Screen room redesign",
+      "status": "IN PROGRESS",
+      "evidence": "Shared redesigned hero; page-specific refinement pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M09.03",
+      "phase": "Service pages",
+      "title": "Rescreen and repair redesign",
+      "status": "IN PROGRESS",
+      "evidence": "New materials and storm features; final review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M09.04",
+      "phase": "Service pages",
+      "title": "Concrete and pavers redesign",
+      "status": "IN PROGRESS",
+      "evidence": "Shared redesigned hero; page-specific refinement pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M09.05",
+      "phase": "Service pages",
+      "title": "Relevant project examples, FAQ and quote links",
+      "status": "IN PROGRESS",
+      "evidence": "Existing pages retained; new examples and factual audit pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M10.01",
+      "phase": "CompanyCam and authentic media",
+      "title": "Integration and permission audit",
+      "status": "BLOCKED",
+      "evidence": "Repository routes inspected; actual authorized CompanyCam credentials and publication list unavailable.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M10.02",
+      "phase": "CompanyCam and authentic media",
+      "title": "Import and categorize authorized photos",
+      "status": "BLOCKED",
+      "evidence": "No confirmed publication set; fail closed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M10.03",
+      "phase": "CompanyCam and authentic media",
+      "title": "Remove duplicate and misleading imagery",
+      "status": "IN PROGRESS",
+      "evidence": "Public feed filtering added; complete asset-level deduplication and review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M10.04",
+      "phase": "CompanyCam and authentic media",
+      "title": "Cache, loading and gallery fallback",
+      "status": "IN PROGRESS",
+      "evidence": "Existing cache/fallback and clearer status; live integration tests pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M10.05",
+      "phase": "CompanyCam and authentic media",
+      "title": "Optimize media and redact private metadata",
+      "status": "IN PROGRESS",
+      "evidence": "Private metadata stripped from feed output; image optimization and real response tests pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M11.01",
+      "phase": "The Miller’s Collection",
+      "title": "Luxury project portfolio",
+      "status": "IN PROGRESS",
+      "evidence": "Homepage gallery and existing showcase enhanced; final visual review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M11.02",
+      "phase": "The Miller’s Collection",
+      "title": "Enclosure and service filters",
+      "status": "IN PROGRESS",
+      "evidence": "Existing categories retained; full filter taxonomy and behavior audit pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M11.03",
+      "phase": "The Miller’s Collection",
+      "title": "Verified individual case studies",
+      "status": "BLOCKED",
+      "evidence": "Verified project descriptions and photos unavailable.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M11.04",
+      "phase": "The Miller’s Collection",
+      "title": "Hotspots, favorites and similar projects",
+      "status": "IN PROGRESS",
+      "evidence": "Favorites implemented; project hotspots and similarity recommendations missing.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M11.05",
+      "phase": "The Miller’s Collection",
+      "title": "Before/after and build progression",
+      "status": "BLOCKED",
+      "evidence": "Requires authenticated chronological source assets.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M12.01",
+      "phase": "Virtual showroom",
+      "title": "Choose approved completed enclosures",
+      "status": "BLOCKED",
+      "evidence": "No approved project selection.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M12.02",
+      "phase": "Virtual showroom",
+      "title": "Obtain genuine panoramas",
+      "status": "BLOCKED",
+      "evidence": "No genuine panoramas available.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M12.03",
+      "phase": "Virtual showroom",
+      "title": "360-degree viewer",
+      "status": "NOT STARTED",
+      "evidence": "No tour implementation.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M12.04",
+      "phase": "Virtual showroom",
+      "title": "Tour location navigation",
+      "status": "NOT STARTED",
+      "evidence": "No linked tour locations.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M12.05",
+      "phase": "Virtual showroom",
+      "title": "Mobile and conventional gallery fallbacks",
+      "status": "NOT STARTED",
+      "evidence": "360 viewer not present; existing standard gallery retained.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M13.01",
+      "phase": "Heritage and team",
+      "title": "Interactive company timeline",
+      "status": "IN PROGRESS",
+      "evidence": "Heritage timeline source added; detailed historical facts and interaction refinement pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M13.02",
+      "phase": "Heritage and team",
+      "title": "Preserve and enhance Chip memorial",
+      "status": "IN PROGRESS",
+      "evidence": "Existing team and memorial content retained; respectful visual enhancement pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M13.03",
+      "phase": "Heritage and team",
+      "title": "Verify employee identities and positions",
+      "status": "BLOCKED",
+      "evidence": "Roster must be confirmed with company.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M13.04",
+      "phase": "Heritage and team",
+      "title": "Interactive biographies and galleries",
+      "status": "IN PROGRESS",
+      "evidence": "Existing employee galleries retained; full behavior and identity checks pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M13.05",
+      "phase": "Heritage and team",
+      "title": "Authentic craftsmanship content",
+      "status": "BLOCKED",
+      "evidence": "Verified crew photography and footage unavailable.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M14.01",
+      "phase": "Quote experience",
+      "title": "Conditional project questionnaire",
+      "status": "IMPLEMENTED",
+      "evidence": "Contact form adds timeline and repair condition fields.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M14.02",
+      "phase": "Quote experience",
+      "title": "Secure customer photo upload",
+      "status": "BLOCKED",
+      "evidence": "Miller’s database and storage target unavailable; no fake upload.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M14.03",
+      "phase": "Quote experience",
+      "title": "Shareable inquiry brochure",
+      "status": "IN PROGRESS",
+      "evidence": "Downloadable text inquiry summary; designed shareable brochure not completed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M14.04",
+      "phase": "Quote experience",
+      "title": "Consultation requests and scheduling",
+      "status": "IN PROGRESS",
+      "evidence": "Request form retained; actual appointment service not connected.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M14.05",
+      "phase": "Quote experience",
+      "title": "Durable delivery, deduplication and recovery",
+      "status": "IN PROGRESS",
+      "evidence": "Failure handling improved; live database, notifications and durable idempotency unverified.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M15.01",
+      "phase": "AI concierge and storm center",
+      "title": "Approved knowledge base",
+      "status": "BLOCKED",
+      "evidence": "Approved company knowledge and verified specs missing.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M15.02",
+      "phase": "AI concierge and storm center",
+      "title": "Customer AI concierge",
+      "status": "BLOCKED",
+      "evidence": "No authorized AI provider/knowledge integration; no fake chat.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M15.03",
+      "phase": "AI concierge and storm center",
+      "title": "Photo and descriptive repair AI",
+      "status": "BLOCKED",
+      "evidence": "No approved photo pipeline or AI assessment; deterministic guide is not AI.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M15.04",
+      "phase": "AI concierge and storm center",
+      "title": "Storm guide and escalation",
+      "status": "IMPLEMENTED",
+      "evidence": "StormGuide provides safe educational guidance and contact links.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M15.05",
+      "phase": "AI concierge and storm center",
+      "title": "Accuracy, prompt injection and privacy tests",
+      "status": "BLOCKED",
+      "evidence": "AI not implemented; separate security checks exist for current APIs.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M16.01",
+      "phase": "Financing and resources",
+      "title": "Verify financing provider terms",
+      "status": "BLOCKED",
+      "evidence": "Actual provider terms not confirmed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M16.02",
+      "phase": "Financing and resources",
+      "title": "Illustrative monthly payment calculator",
+      "status": "IMPLEMENTED",
+      "evidence": "Payment formula passed zero APR and known example unit test; UI verification pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M16.03",
+      "phase": "Financing and resources",
+      "title": "Approved budget ranges and recommendations",
+      "status": "BLOCKED",
+      "evidence": "Owner-approved pricing not supplied.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M16.04",
+      "phase": "Financing and resources",
+      "title": "Warranty and construction journey",
+      "status": "IN PROGRESS",
+      "evidence": "Existing warranty retained and linked; full content approval and process UX pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M16.05",
+      "phase": "Financing and resources",
+      "title": "Homeowner FAQs and maintenance resources",
+      "status": "IN PROGRESS",
+      "evidence": "Existing resources retained; complete factual review and expansion pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M17.01",
+      "phase": "Mobile and accessibility",
+      "title": "Test six viewport widths",
+      "status": "TESTING",
+      "evidence": "Browser workflow authored; no completion claim until result observed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M17.02",
+      "phase": "Mobile and accessibility",
+      "title": "Typography, touch targets and sticky actions",
+      "status": "IN PROGRESS",
+      "evidence": "Responsive CSS and safe-area styling; rendered audit pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M17.03",
+      "phase": "Mobile and accessibility",
+      "title": "Optimize galleries, menus, forms and 3D controls",
+      "status": "IN PROGRESS",
+      "evidence": "Source changes across controls; final interaction test pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M17.04",
+      "phase": "Mobile and accessibility",
+      "title": "Keyboard, focus, contrast and reduced motion",
+      "status": "IN PROGRESS",
+      "evidence": "Focus/skip link, labels and motion preference added; formal accessibility assessment pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M17.05",
+      "phase": "Mobile and accessibility",
+      "title": "Remove overflow and visual inconsistencies",
+      "status": "TESTING",
+      "evidence": "90 route/width overflow checks scheduled in CI; result pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M18.01",
+      "phase": "Engineering and security",
+      "title": "Dependency and vulnerability audit",
+      "status": "IN PROGRESS",
+      "evidence": "Locked dependency install passed; deprecation warnings; no full vulnerability audit or upgrades claimed.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M18.02",
+      "phase": "Engineering and security",
+      "title": "Optimize images, video, fonts and bundles",
+      "status": "IN PROGRESS",
+      "evidence": "9.49 MB autoplay video removed; build reports bundles; no full performance benchmark.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M18.03",
+      "phase": "Engineering and security",
+      "title": "Lazy-load expensive interactions",
+      "status": "IN PROGRESS",
+      "evidence": "SVG demonstration lightweight; no full lazy-load audit.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M18.04",
+      "phase": "Engineering and security",
+      "title": "Protect leads, uploads, credentials and admin",
+      "status": "IN PROGRESS",
+      "evidence": "Preview submissions blocked; CompanyCam allowlist and metadata redaction; uploads/admin review incomplete.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M18.05",
+      "phase": "Engineering and security",
+      "title": "Error handling, monitoring and recovery",
+      "status": "IN PROGRESS",
+      "evidence": "Timeouts and API error handling improved; durable monitoring missing.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M19.01",
+      "phase": "SEO and conversion intelligence",
+      "title": "Audit metadata and indexed URLs",
+      "status": "IN PROGRESS",
+      "evidence": "Source/route inventory; actual indexed URL analysis pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M19.02",
+      "phase": "SEO and conversion intelligence",
+      "title": "Unique verified service-area content",
+      "status": "IN PROGRESS",
+      "evidence": "Existing city routes retained; content verification pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M19.03",
+      "phase": "SEO and conversion intelligence",
+      "title": "Schema, canonicals, sitemap and robots",
+      "status": "IN PROGRESS",
+      "evidence": "Preview noindex and robots guards added; complete structured data verification pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M19.04",
+      "phase": "SEO and conversion intelligence",
+      "title": "Consent-aware analytics",
+      "status": "IMPLEMENTED",
+      "evidence": "Analytics initialization and UTM capture consent gated; live verification pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M19.05",
+      "phase": "SEO and conversion intelligence",
+      "title": "Conversion fixture testing",
+      "status": "NOT STARTED",
+      "evidence": "Preview rejection tests exist; successful conversion events not tested.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M20.01",
+      "phase": "Final audit and release",
+      "title": "Complete desktop/mobile browser regression",
+      "status": "TESTING",
+      "evidence": "GitHub Actions run 52634139601 in progress at checkpoint.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M20.02",
+      "phase": "Final audit and release",
+      "title": "Compare every page to approved references",
+      "status": "BLOCKED",
+      "evidence": "Final reference approval and full screenshot review pending.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M20.03",
+      "phase": "Final audit and release",
+      "title": "Adversarial review and defect repair",
+      "status": "IN PROGRESS",
+      "evidence": "Privacy findings, lint and duplicate attribute corrected; final independent challenge incomplete.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M20.04",
+      "phase": "Final audit and release",
+      "title": "Private owner preview and optional AR feasibility",
+      "status": "BLOCKED",
+      "evidence": "No authorized website preview target found; optional AR not built.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    },
+    {
+      "id": "M20.05",
+      "phase": "Final audit and release",
+      "title": "Authorized release and rollback",
+      "status": "BLOCKED",
+      "evidence": "No production authorization; acceptance gates open. Main unchanged.",
+      "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
+      "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
+    }
+  ]
+}
