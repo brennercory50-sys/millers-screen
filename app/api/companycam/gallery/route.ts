@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { CompanyCamProject } from '@/lib/companycam'
 import { getImageUrl } from '@/lib/companycam'
+import { isApprovedProject, safePublicUrl } from '@/lib/public-projects'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 300
@@ -42,6 +43,7 @@ async function fetchWithAuth(endpoint: string): Promise<any> {
   if (!apiKey) throw new Error('CompanyCam API key not configured')
 
   const response = await fetch(`https://api.companycam.com/v2${endpoint}`, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
@@ -50,8 +52,7 @@ async function fetchWithAuth(endpoint: string): Promise<any> {
   })
 
   if (!response.ok) {
-    const error = await response.text()
-    throw new Error(`CompanyCam API error: ${response.status} - ${error}`)
+    throw new Error(`CompanyCam API error: ${response.status}`)
   }
 
   return response.json()
@@ -69,16 +70,10 @@ export async function GET() {
     )
 
     const categories: Record<string, GalleryProject[]> = {}
-    const TWO_DAYS_MS = 2 * 24 * 60 * 60 * 1000
-    const cutoffDate = new Date(Date.now() - TWO_DAYS_MS)
-
     for (const p of rawProjects) {
-      if (p.status !== 'active' || p.archived) continue
+      if (!isApprovedProject(p,process.env.COMPANYCAM_PUBLIC_PROJECT_IDS)) continue
 
-      const updatedAt = new Date(p.updated_at)
-      if (updatedAt < cutoffDate) continue
-
-      const coverImageUrl = getImageUrl(p.feature_image, 'web')
+      const coverImageUrl = safePublicUrl(getImageUrl(p.feature_image ?? [], 'web'))
       if (!coverImageUrl) continue
 
       const category = classifyProject(p.name)
@@ -88,18 +83,18 @@ export async function GET() {
 
       categories[category].push({
         id: p.id,
-        name: p.name,
-        city: p.address?.city ?? '',
+        name: `${category} enclosure project`,
+        city: '',
         coverImageUrl,
-        thumbnailUrl: getImageUrl(p.feature_image, 'thumbnail') || coverImageUrl,
-        publicUrl: p.public_url ?? '',
+        thumbnailUrl: safePublicUrl(getImageUrl(p.feature_image ?? [], 'thumbnail')) || coverImageUrl,
+        publicUrl: '/showcase',
         category,
       })
     }
 
     return NextResponse.json({ categories })
   } catch (error) {
-    console.error('Gallery API error:', error)
+    console.error('CompanyCam gallery unavailable')
     return NextResponse.json({ categories: {} }, { status: 500 })
   }
 }

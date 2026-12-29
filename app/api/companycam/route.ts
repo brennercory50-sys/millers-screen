@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { CompanyCamProject, ProjectCard, JobLocation } from '@/lib/companycam'
-import { formatAddress, getImageUrl } from '@/lib/companycam'
+import { getImageUrl } from '@/lib/companycam'
+import { isApprovedProject, boundedInteger, safePublicUrl } from '@/lib/public-projects'
 
 const COMPANYCAM_API_BASE = 'https://api.companycam.com/v2'
 
@@ -14,6 +15,7 @@ async function fetchWithAuth(endpoint: string): Promise<any> {
   }
 
   const response = await fetch(`${COMPANYCAM_API_BASE}${endpoint}`, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
@@ -21,8 +23,7 @@ async function fetchWithAuth(endpoint: string): Promise<any> {
   })
 
   if (!response.ok) {
-    const error = await response.text()
-    throw new Error(`CompanyCam API error: ${response.status} - ${error}`)
+    throw new Error(`CompanyCam API error: ${response.status}`)
   }
 
   return response.json()
@@ -39,8 +40,8 @@ export async function GET(request: Request) {
     }
 
     const { searchParams } = new URL(request.url)
-    const page = parseInt(searchParams.get('page') ?? '1')
-    const perPage = parseInt(searchParams.get('per_page') ?? '50')
+    const page = boundedInteger(searchParams.get('page'),1,100)
+    const perPage = boundedInteger(searchParams.get('per_page'),50,100)
 
     // CompanyCam returns a flat array of projects, NOT { projects: [...] }
     const rawProjects: CompanyCamProject[] = await fetchWithAuth(
@@ -50,23 +51,23 @@ export async function GET(request: Request) {
     console.log(`[CompanyCam] Fetched ${rawProjects.length} projects (page ${page})`)
 
     // Filter to active, non-archived projects
-    const activeProjects = rawProjects.filter(p => p.status === 'active' && !p.archived)
+    const activeProjects = rawProjects.filter(p => isApprovedProject(p,process.env.COMPANYCAM_PUBLIC_PROJECT_IDS) && Boolean(safePublicUrl(getImageUrl(p.feature_image ?? [],'web'))))
 
     const projects: ProjectCard[] = activeProjects.map((p) => ({
       id: p.id,
-      name: p.name,
-      address: formatAddress(p.address),
-      city: p.address.city || '',
-      state: p.address.state || '',
-      coverImageUrl: getImageUrl(p.feature_image, 'web'),
-      thumbnailUrl: getImageUrl(p.feature_image, 'thumbnail'),
-      latitude: p.coordinates?.lat ?? 0,
-      longitude: p.coordinates?.lon ?? 0,
+      name: 'Approved enclosure project',
+      address: '',
+      city: '',
+      state: '',
+      coverImageUrl: safePublicUrl(getImageUrl(p.feature_image ?? [], 'web')),
+      thumbnailUrl: safePublicUrl(getImageUrl(p.feature_image ?? [], 'thumbnail')),
+      latitude: 0,
+      longitude: 0,
       photoCount: p.photo_count ?? 0,
       createdAt: p.created_at,
       updatedAt: p.updated_at,
-      creatorName: p.creator_name || 'Unknown',
-      publicUrl: p.public_url || '',
+      creatorName: '',
+      publicUrl: '/showcase',
       status: p.archived ? 'archived' as const : 'active' as const,
     }))
 
@@ -93,9 +94,9 @@ export async function GET(request: Request) {
       },
     })
   } catch (error) {
-    console.error('CompanyCam API error:', error)
+    console.error('CompanyCam project feed unavailable')
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to fetch projects' },
+      { error: 'Project feed unavailable' },
       { status: 500 }
     )
   }

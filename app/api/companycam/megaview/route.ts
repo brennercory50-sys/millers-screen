@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
-import type { CompanyCamProject, CompanyCamPhoto } from '@/lib/companycam'
+import type { CompanyCamProject } from '@/lib/companycam'
+import { getImageUrl } from '@/lib/companycam'
+import { isApprovedProject, safePublicUrl } from '@/lib/public-projects'
 
 const COMPANYCAM_API_BASE = 'https://api.companycam.com/v2'
 
@@ -11,6 +13,7 @@ async function fetchWithAuth(endpoint: string): Promise<any> {
   if (!apiKey) throw new Error('CompanyCam API key not configured')
 
   const response = await fetch(`${COMPANYCAM_API_BASE}${endpoint}`, {
+    signal: AbortSignal.timeout(10000),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
@@ -19,8 +22,7 @@ async function fetchWithAuth(endpoint: string): Promise<any> {
   })
 
   if (!response.ok) {
-    const error = await response.text()
-    throw new Error(`CompanyCam API error: ${response.status} - ${error}`)
+    throw new Error(`CompanyCam API error: ${response.status}`)
   }
 
   return response.json()
@@ -42,46 +44,24 @@ export async function GET() {
     )
 
     const megaviewProjects = allProjects.filter(p =>
-      p.name?.toLowerCase().includes('megaview') ||
-      p.name?.toLowerCase().includes('mega view')
+      isApprovedProject(p,process.env.COMPANYCAM_PUBLIC_PROJECT_IDS) &&
+      (p.name?.toLowerCase().includes('megaview') || p.name?.toLowerCase().includes('mega view'))
     )
 
     if (megaviewProjects.length === 0) {
       return NextResponse.json({ photos: [], projectCount: 0 })
     }
 
-    // Fetch photos from each MegaView project (up to 5 projects, 10 photos each)
-    const photoResults = await Promise.allSettled(
-      megaviewProjects.slice(0, 5).map(async (project) => {
-        const photos: CompanyCamPhoto[] = await fetchWithAuth(
-          `/projects/${project.id}/photos?per_page=10&sort=created_at+desc`
-        )
-        return photos.map(photo => ({
-          id: photo.id,
-          url: photo.url,
-          thumbnail_url: photo.thumbnail_url || photo.url,
-          title: photo.title || project.name,
-          created_at: photo.created_at,
-          project: {
-            name: project.name,
-            city: project.address?.city || '',
-          },
-        }))
-      })
-    )
-
-    const photos = photoResults
-      .filter((r): r is PromiseFulfilledResult<any[]> => r.status === 'fulfilled')
-      .flatMap(r => r.value)
-
+    // Only publish approved project cover images, never raw private photo feeds.
+    const photos = megaviewProjects.map(project => ({id: project.id, url: safePublicUrl(getImageUrl(project.feature_image ?? [], 'web')), thumbnail_url: safePublicUrl(getImageUrl(project.feature_image ?? [], 'thumbnail')), title: 'MegaView enclosure example', project: {name: 'MegaView enclosure', city: ''}})).filter(p=>p.url)
     return NextResponse.json({
       photos,
       projectCount: megaviewProjects.length,
     })
   } catch (error) {
-    console.error('MegaView photos API error:', error)
+    console.error('MegaView feed unavailable')
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to fetch photos', photos: [] },
+      { error: 'MegaView feed unavailable', photos: [] },
       { status: 500 }
     )
   }

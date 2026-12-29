@@ -12,11 +12,11 @@ interface JobCardProps {
 }
 
 export default function JobCard({ project, index }: JobCardProps) {
-  const fallbackImage = '/images/placeholder-job.jpg'
+  const fallbackImage = '/images/home-hero.jpg'
 
   return (
     <motion.a
-      href={project.publicUrl || '#'}
+      href={project.publicUrl || '/showcase'}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ opacity: 0, y: 24 }}
