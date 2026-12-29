@@ -22,6 +22,7 @@ export default function CookieConsent() {
 
   const setConsent = (value: 'accepted' | 'declined') => {
     try { localStorage.setItem(STORAGE_KEY, value) } catch {}
+    window.dispatchEvent(new Event('ms-cookie-consent'))
     setVisible(false)
   }
 

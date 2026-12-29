@@ -10,6 +10,7 @@ const RATE_LIMIT_WINDOW = 60 * 1000 // 1 minute
 const RATE_LIMIT_MAX = 5 // 5 requests per minute per IP
 
 export async function POST(request: Request) {
+  if (process.env.NEXT_PUBLIC_PREVIEW_MODE === 'true') return NextResponse.json({ success:false, message:'Preview only. Please contact Miller’s directly.' },{status:503})
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0] 
     ?? request.headers.get('x-real-ip') 
     ?? 'unknown'
@@ -30,7 +31,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const data = await request?.json?.()
+    let data: unknown
+    try { data = await request.json() } catch { return NextResponse.json({ success:false, message:'Invalid request data' },{status:400}) }
 
     const validation = validateLeadRequest(data)
     if (!validation.success) {
@@ -82,7 +84,7 @@ export async function POST(request: Request) {
       .single()
 
     if (error) {
-      console.error('Database error:', error)
+      console.error('Lead database insert failed')
       return NextResponse.json(
         { success: false, message: 'Failed to save lead' },
         { status: 500 }
@@ -90,7 +92,8 @@ export async function POST(request: Request) {
     }
 
     const appUrl = process.env.NEXT_PUBLIC_SITE_URL ?? ''
-    const hostname = appUrl ? new URL(appUrl)?.hostname ?? 'millersscreen' : 'millersscreen'
+    let hostname = 'millersscreen.com'
+    try { if (appUrl) hostname = new URL(appUrl).hostname } catch { /* durable lead has already been saved */ }
 
     const htmlBody = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0B0D10; color: #E9EEF5; padding: 20px;">
@@ -156,6 +159,7 @@ export async function POST(request: Request) {
     try {
       const emailResponse = await fetch('https://apps.abacus.ai/api/sendNotificationEmail', {
         method: 'POST',
+        signal: AbortSignal.timeout(8000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           deployment_token: process.env.ABACUSAI_API_KEY ?? '',
@@ -171,16 +175,14 @@ export async function POST(request: Request) {
       })
 
       const emailResult = await emailResponse?.json?.().catch(() => ({}))
-      if (!emailResult?.success && !emailResult?.notification_disabled) {
-        console.error('Email notification failed:', emailResult)
-      }
+      if (!emailResponse.ok || !emailResult?.success) console.error('Lead notification unavailable; saved lead remains in database')
     } catch (emailError) {
-      console.error('Failed to send email notification:', emailError)
+      console.error('Lead notification failed; saved lead remains in database')
     }
 
     return NextResponse.json({ success: true, leadId: lead?.id ?? '', score: leadScore.score })
   } catch (error) {
-    console.error('Lead submission error:', error)
+    console.error('Lead submission failed')
     return NextResponse.json(
       { success: false, message: 'Failed to submit lead' },
       { status: 500 }

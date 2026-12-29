@@ -31,6 +31,7 @@ export default function LeadForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (status === 'loading') return
     setStatus('loading')
     setErrorMessage('')
     track('form_submit', { form_id: 'contact_lead_form', project_type: formData.projectType })
@@ -55,7 +56,7 @@ export default function LeadForm() {
 
       const result = await response.json()
 
-      if (!response.ok) {
+      if (!response.ok || result?.success !== true) {
         toast.error(result?.message ?? 'Failed to submit form. Please try again.')
         throw new Error(result?.message ?? 'Failed to submit form')
       }
@@ -66,7 +67,7 @@ export default function LeadForm() {
         value: 1,
         currency: 'USD',
       })
-      toast.success("Quote request sent! We'll call you within 1 hour.")
+      toast.success("Quote request sent! The team will review your request.")
       setStatus('success')
       setFormData({ fullName: '', phone: '', email: '', projectType: '', city: '', message: '' })
     } catch (error) {
@@ -84,7 +85,7 @@ export default function LeadForm() {
       >
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
         <h3 className="text-2xl font-bold text-text-primary mb-2">Quote Request Sent!</h3>
-        <p className="text-muted mb-2">We&apos;ll call you back within 1 hour.</p>
+        <p className="text-muted mb-2">The team will review your request.</p>
         <p className="text-sm text-green-500 font-medium mb-6">Or call now for instant response:</p>
         <a 
           href="tel:386-756-8770" 
@@ -108,7 +109,7 @@ export default function LeadForm() {
       <h3 className="text-xl font-bold text-text-primary mb-2">Request an Estimate</h3>
       <div className="inline-flex items-center gap-2 bg-green-500/10 text-green-400 px-3 py-1.5 rounded-full text-xs font-medium mb-6">
         <Clock className="w-3.5 h-3.5" />
-        We respond within 1 hour
+        Our team will review your request
       </div>
       
       <AnimatePresence>

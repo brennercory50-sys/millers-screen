@@ -10,9 +10,10 @@ type UtmKey = typeof UTM_KEYS[number]
 export type UtmData = Partial<Record<UtmKey, string>>
 
 const STORAGE_KEY = 'ms_utm'
+export function analyticsConsent(): boolean { try { return typeof window !== 'undefined' && localStorage.getItem('ms_cookie_consent') === 'accepted' } catch { return false } }
 
 export function captureUtmFromUrl(): void {
-  if (typeof window === 'undefined') return
+  if (!analyticsConsent()) return
   const params = new URLSearchParams(window.location.search)
   const captured: UtmData = {}
   for (const key of UTM_KEYS) {
@@ -26,7 +27,7 @@ export function captureUtmFromUrl(): void {
 }
 
 export function getStoredUtm(): UtmData {
-  if (typeof window === 'undefined') return {}
+  if (!analyticsConsent()) return {}
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY)
     return raw ? JSON.parse(raw) : {}
@@ -36,6 +37,6 @@ export function getStoredUtm(): UtmData {
 }
 
 export function track(eventName: string, params: Record<string, unknown> = {}): void {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return
+  if (!analyticsConsent() || typeof window.gtag !== 'function') return
   window.gtag('event', eventName, params)
 }

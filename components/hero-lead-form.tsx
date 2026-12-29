@@ -30,6 +30,7 @@ export default function HeroLeadForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (status === 'loading') return
     setStatus('loading')
     setErrorMessage('')
     track('form_submit', { form_id: 'hero_lead_form', project_type: formData.projectType })
@@ -52,7 +53,7 @@ export default function HeroLeadForm() {
 
       const result = await response.json()
 
-      if (!response.ok) {
+      if (!response.ok || result?.success !== true) {
         toast.error(result?.message ?? 'Failed to submit. Please try again.')
         throw new Error(result?.message ?? 'Failed to submit')
       }
@@ -63,7 +64,7 @@ export default function HeroLeadForm() {
         value: 1,
         currency: 'USD',
       })
-      toast.success("Quote request sent! We'll call you within 1 hour.")
+      toast.success("Quote request sent! The team will review your request.")
       setStatus('success')
       setFormData({ fullName: '', phone: '', email: '', zipCode: '', projectType: '' })
     } catch (error) {
@@ -81,7 +82,7 @@ export default function HeroLeadForm() {
       >
         <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
         <h3 className="text-2xl font-bold text-text-primary mb-2">Quote Request Sent!</h3>
-        <p className="text-muted mb-6">We&apos;ll call you back within 1 hour.</p>
+        <p className="text-muted mb-6">The team will review your request.</p>
         <a
           href="tel:386-756-8770"
           className="inline-flex items-center gap-2 bg-green-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-700 transition-colors text-lg"
