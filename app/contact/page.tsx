@@ -129,7 +129,7 @@ export default function ContactPage() {
               height="100%"
               style={{ border: 0 }}
               allowFullScreen
-              loading="lazy"
+              title="Miller’s Screen service area map"
               referrerPolicy="no-referrer-when-downgrade"
               className="absolute inset-0"
             />
