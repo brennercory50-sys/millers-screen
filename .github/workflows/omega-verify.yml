@@ -2,11 +2,12 @@ name: OMEGA isolated verification
 on:
   push:
     branches: [redesign/skill-library-v1]
+    paths-ignore: ['docs/**']
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
       NEXT_PUBLIC_PREVIEW_MODE: 'true'
@@ -29,14 +30,14 @@ jobs:
         if: success() || failure()
         run: npm run build
       - name: Install pinned browser verification tool
-        run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.56.1
+        run: npm install --prefix "$RUNNER_TEMP/omega-browser" --no-audit --no-fund playwright@1.56.1
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: "$RUNNER_TEMP/omega-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Browser smoke and screenshots
         run: |
           npm run start -- --hostname 127.0.0.1 > /tmp/omega-server.log 2>&1 &
           for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
-          node tests/browser-smoke.mjs
+          OMEGA_PLAYWRIGHT="$RUNNER_TEMP/omega-browser/node_modules/playwright/index.mjs" node tests/browser-smoke.mjs
       - name: Upload nonprivate verification evidence
         if: always()
         uses: actions/upload-artifact@v4

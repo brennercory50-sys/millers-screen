@@ -1,4 +1,5 @@
-import { chromium } from 'playwright'
+import {pathToFileURL} from 'node:url'
+const {chromium}=await import(process.env.OMEGA_PLAYWRIGHT?pathToFileURL(process.env.OMEGA_PLAYWRIGHT).href:'playwright')
 import assert from 'node:assert/strict'
 import {mkdir,writeFile} from 'node:fs/promises'
 const base='http://127.0.0.1:3000'
