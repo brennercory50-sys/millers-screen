@@ -165,7 +165,7 @@ export default function Header() {
                 width={140}
                 height={40}
                 priority
-                className="h-10 w-auto"
+                className="omega-brand-logo h-10 w-auto"
               />
             </Link>
 
@@ -294,7 +294,7 @@ export default function Header() {
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-line">
               <Link href="/" onClick={() => setIsMenuOpen(false)} aria-label="Home">
-                <Image src="/logo.png" alt="Miller's Screen" width={120} height={36} className="h-9 w-auto" />
+                <Image src="/logo.png" alt="Miller's Screen" width={120} height={36} className="omega-brand-logo h-9 w-auto" />
               </Link>
               <button
                 onClick={() => setIsMenuOpen(false)}
