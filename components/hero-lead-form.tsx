@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { User, Phone, Mail, MapPin, ListChecks, Lock, ArrowRight, CheckCircle, AlertCircle } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { toast } from 'sonner'
@@ -18,6 +18,9 @@ export default function HeroLeadForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const startedRef = useRef(false)
+  const submittingRef=useRef(false)
+  const [ready,setReady]=useState(false)
+  useEffect(()=>setReady(true),[])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -30,7 +33,8 @@ export default function HeroLeadForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (status === 'loading') return
+    if (!ready || submittingRef.current) return
+    submittingRef.current=true
     setStatus('loading')
     setErrorMessage('')
     track('form_submit', { form_id: 'hero_lead_form', project_type: formData.projectType })
@@ -38,6 +42,7 @@ export default function HeroLeadForm() {
     try {
       const response = await fetch('/api/leads', {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: formData.fullName.trim(),
@@ -70,7 +75,7 @@ export default function HeroLeadForm() {
     } catch (error) {
       setStatus('error')
       setErrorMessage(error instanceof Error ? error.message : 'Something went wrong')
-    }
+    } finally { submittingRef.current=false }
   }
 
   if (status === 'success') {
@@ -206,7 +211,7 @@ export default function HeroLeadForm() {
 
         <button
           type="submit"
-          disabled={status === 'loading'}
+          disabled={!ready || status === 'loading' || process.env.NEXT_PUBLIC_PREVIEW_MODE==='true'}
           className="w-full bg-accent-red hover:bg-accent-red-hover text-white font-bold py-3.5 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed text-sm uppercase tracking-wide"
         >
           {status === 'loading' ? (

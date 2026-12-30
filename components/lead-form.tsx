@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Send, CheckCircle, AlertCircle, Phone, Clock } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { toast } from 'sonner'
@@ -21,6 +21,9 @@ export default function LeadForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const startedRef = useRef(false)
+  const submittingRef = useRef(false)
+  const [ready,setReady]=useState(false)
+  useEffect(()=>setReady(true),[])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -28,12 +31,13 @@ export default function LeadForm() {
       startedRef.current = true
       track('form_start', { form_id: 'contact_lead_form' })
     }
-    setFormData(prev => ({ ...prev, [name]: value }))
+    setFormData(prev => ({ ...prev, [name]: value, ...(name==='projectType' && value!=='Repair' && value!=='Rescreen' ? {condition:''} : {}) }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (status === 'loading') return
+    if (!ready || submittingRef.current) return
+    submittingRef.current=true
     setStatus('loading')
     setErrorMessage('')
     track('form_submit', { form_id: 'contact_lead_form', project_type: formData.projectType })
@@ -53,6 +57,7 @@ export default function LeadForm() {
     try {
       const response = await fetch('/api/leads', {
         method: 'POST',
+        signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
@@ -76,7 +81,7 @@ export default function LeadForm() {
     } catch (error) {
       setStatus('error')
       setErrorMessage(error instanceof Error ? error.message : 'Something went wrong')
-    }
+    } finally { submittingRef.current=false }
   }
 
   const downloadSummary=()=>{
@@ -113,7 +118,7 @@ export default function LeadForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-panel rounded-xl p-6 md:p-8 border border-line">
+    <form onSubmit={handleSubmit} data-ready={ready} className="bg-panel rounded-xl p-6 md:p-8 border border-line">
       <h3 className="text-xl font-bold text-text-primary mb-2">Request an Estimate</h3>
       <div className="inline-flex items-center gap-2 bg-green-500/10 text-green-400 px-3 py-1.5 rounded-full text-xs font-medium mb-6">
         <Clock className="w-3.5 h-3.5" />
@@ -134,7 +139,7 @@ export default function LeadForm() {
         )}
       </AnimatePresence>
 
-      <div className="space-y-4">
+      <fieldset disabled={!ready || status==='loading'} className="space-y-4 min-w-0">
         <div>
           <label htmlFor="fullName" className="block text-sm font-medium text-muted mb-1">
             Full Name *
@@ -239,9 +244,10 @@ export default function LeadForm() {
           />
         </div>
 
+        {process.env.NEXT_PUBLIC_PREVIEW_MODE==='true' && <p className="text-sm text-muted" role="note">Website preview: requests are not sent. You can download your inquiry summary or contact Miller’s directly.</p>}
         <button
           type="submit"
-          disabled={status === 'loading'}
+          disabled={status === 'loading' || process.env.NEXT_PUBLIC_PREVIEW_MODE==='true'}
           className="w-full btn-primary py-4 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {status === 'loading' ? (
@@ -261,7 +267,7 @@ export default function LeadForm() {
         <p className="text-xs text-muted text-center">
           By submitting this form, you agree to be contacted about your quote request.
         </p>
-      </div>
+      </fieldset>
 
       <p className="mt-4 text-xs text-muted text-center">
         Or call us directly at{' '}
