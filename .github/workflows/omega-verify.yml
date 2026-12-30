@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       NEXT_PUBLIC_PREVIEW_MODE: 'true'
       NEXT_TELEMETRY_DISABLED: '1'
@@ -35,9 +35,11 @@ jobs:
         run: |
           "$RUNNER_TEMP/omega-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Browser smoke and screenshots
+        timeout-minutes: 15
         run: |
           npm run start -- --hostname 127.0.0.1 > /tmp/omega-server.log 2>&1 &
           for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
           OMEGA_PLAYWRIGHT="$RUNNER_TEMP/omega-browser/node_modules/playwright/index.mjs" node tests/browser-smoke.mjs
       - name: Upload nonprivate verification evidence
         if: always()

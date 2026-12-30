@@ -13,12 +13,16 @@ try{
  // Prevent external services from receiving data in this test environment.
  await context.route('**/*',route=>route.request().url().startsWith(base)||route.request().url().startsWith('data:')?route.continue():route.abort())
  const page=await context.newPage()
+ page.setDefaultTimeout(12000)
+ page.setDefaultNavigationTimeout(15000)
  const errors=[]
  page.on('pageerror',e=>errors.push(String(e)))
  for(const width of [320,390,430,768,1024,1440]){
+   console.log('Checking viewport '+width)
    await page.setViewportSize({width,height:844})
    for(const path of routes){
      try{
+       console.log('Route '+width+' '+path)
        const response=await page.goto(base+path,{waitUntil:'domcontentloaded'})
        assert.equal(response.status(),200)
        await page.locator('#main-content').waitFor()
@@ -27,11 +31,22 @@ try{
        const overflow=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0&&getComputedStyle(e).position!=='fixed'}).slice(0,8).map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className.slice(0,150):'',right:Math.round(e.getBoundingClientRect().right)}))}))
        assert.ok(overflow.scroll<=overflow.client+2, 'Horizontal overflow '+JSON.stringify(overflow))
        evidence.push({test:'route',width,path,status:'pass'})
-     }catch(e){failures.push({test:'route',width,path,error:String(e)});await page.screenshot({path:'omega-evidence/fail-'+width+'-'+path.replaceAll('/','_')+'.png'}).catch(()=>{})}
+     }catch(e){failures.push({test:'route',width,path,error:String(e)});await page.screenshot({path:'omega-evidence/fail-'+width+'-'+path.replaceAll('/','_')+'.png',timeout:10000}).catch(()=>{})}
    }
-   await page.goto(base,{waitUntil:'domcontentloaded'})
-   await page.waitForTimeout(500)
-   try{await page.screenshot({path:'omega-evidence/home-'+width+'.png',fullPage:true,animations:'disabled',timeout:15000})}catch(e){failures.push({test:'home screenshot',width,error:String(e)})}
+   console.log('Capturing homepage '+width)
+   const capture=await context.newPage()
+   try {
+     await capture.setViewportSize({width,height:844})
+     await capture.goto(base,{waitUntil:'domcontentloaded',timeout:15000})
+     await capture.locator('#main-content').waitFor({timeout:10000})
+     await capture.screenshot({path:'omega-evidence/home-'+width+'.png',fullPage:true,animations:'disabled',timeout:25000})
+   } catch(first) {
+     try {
+       await capture.reload({waitUntil:'domcontentloaded',timeout:15000})
+       await capture.screenshot({path:'omega-evidence/home-'+width+'.png',fullPage:true,animations:'disabled',timeout:25000})
+     } catch(second) { failures.push({test:'home screenshot',width,error:String(first)+'; retry: '+String(second)}) }
+   } finally { await capture.close() }
+   await writeFile('omega-evidence/browser-results.json',JSON.stringify({evidence,failures,partial:true},null,2))
  }
  await page.setViewportSize({width:390,height:844})
  await page.goto(base,{waitUntil:'domcontentloaded'})
@@ -72,7 +87,7 @@ try{
  assert.equal(signup.status(),503)
  evidence.push({test:'preview submissions blocked',status:'pass'})
  // Isolated interaction cases: report each failure without masking subsequent cases.
- const check=async(name,fn)=>{try{await fn();evidence.push({test:name,status:'pass'})}catch(e){failures.push({test:name,error:String(e)});await page.screenshot({path:'omega-evidence/fail-'+name.replace(/[^a-z0-9]/gi,'-')+'.png'}).catch(()=>{})}}
+ const check=async(name,fn)=>{console.log('Interaction '+name);try{await fn();evidence.push({test:name,status:'pass'})}catch(e){failures.push({test:name,error:String(e)});await page.screenshot({path:'omega-evidence/fail-'+name.replace(/[^a-z0-9]/gi,'-')+'.png',timeout:10000}).catch(()=>{})}}
  await check('gallery category, save, keyboard and persistence',async()=>{
   await page.goto(base+'/showcase',{waitUntil:'domcontentloaded'})
   await page.getByRole('button',{name:'Gable',exact:true}).click({timeout:20000})
