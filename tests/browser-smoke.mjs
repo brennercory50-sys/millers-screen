@@ -71,6 +71,37 @@ try{
  const signup=await page.request.post(base+'/api/email-signup',{data:{}})
  assert.equal(signup.status(),503)
  evidence.push({test:'preview submissions blocked',status:'pass'})
+ // Isolated interaction cases: report each failure without masking subsequent cases.
+ const check=async(name,fn)=>{try{await fn();evidence.push({test:name,status:'pass'})}catch(e){failures.push({test:name,error:String(e)});await page.screenshot({path:'omega-evidence/fail-'+name.replace(/[^a-z0-9]/gi,'-')+'.png'}).catch(()=>{})}}
+ await check('gallery category, save, keyboard and persistence',async()=>{
+  await page.goto(base+'/showcase',{waitUntil:'domcontentloaded'})
+  await page.getByRole('button',{name:'Gable',exact:true}).click({timeout:20000})
+  const tile=page.getByRole('button',{name:'View Gable Enclosure',exact:true}).first()
+  await tile.focus();await tile.press('Enter')
+  const dialog=page.getByRole('dialog');await dialog.waitFor()
+  const close=dialog.getByRole('button',{name:'Close project image'})
+  assert.ok(await close.evaluate(el=>document.activeElement===el))
+  await page.keyboard.press('Shift+Tab')
+  assert.ok(await dialog.getByRole('link',{name:'Get a Quote'}).evaluate(el=>document.activeElement===el))
+  await dialog.getByRole('button',{name:'Save project'}).click()
+  await dialog.getByRole('button',{name:'Remove favorite'}).waitFor()
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'})
+  assert.ok(await tile.evaluate(el=>document.activeElement===el))
+  await page.reload({waitUntil:'domcontentloaded'})
+  await page.getByRole('heading',{name:'Your saved projects'}).waitFor({timeout:20000})
+  await page.getByRole('button',{name:'Remove favorite'}).click()
+ })
+ await check('team profile keyboard dialog and focus restore',async()=>{
+  await page.goto(base+'/about',{waitUntil:'domcontentloaded'})
+  const tile=page.getByRole('button',{name:/^View profile:/}).first()
+  await tile.focus();await tile.press('Enter')
+  const dialog=page.getByRole('dialog');await dialog.waitFor()
+  const close=dialog.getByRole('button',{name:'Close modal'})
+  await close.waitFor();assert.ok(await close.evaluate(el=>document.activeElement===el))
+  await page.keyboard.press('Tab');assert.ok(await close.evaluate(el=>document.activeElement===el))
+  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'})
+  assert.ok(await tile.evaluate(el=>document.activeElement===el))
+ })
  if(errors.length)failures.push({test:'page exceptions',errors})
 }catch(e){failures.push({test:'interactive flow',error:String(e)})}
 finally{await browser.close();await writeFile('omega-evidence/browser-results.json',JSON.stringify({evidence,failures},null,2));console.log(JSON.stringify({passed:evidence.length,failed:failures},null,2));if(failures.length)process.exitCode=1}

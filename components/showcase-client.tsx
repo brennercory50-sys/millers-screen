@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useModalFocus } from '@/lib/use-modal-focus'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -64,7 +65,9 @@ export default function ShowcaseClient() {
 
   const filteredProjects = selectedCategory ? getProjectsForCategory(selectedCategory) : []
   const savedProjects = displayCategories.flatMap(getProjectsForCategory).filter((p,i,all)=>favorites.includes(p.id)&&all.findIndex(x=>x.id===p.id)===i)
-  useEffect(()=>{if(!selectedProject)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setSelectedProject(null)};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[selectedProject])
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeProject = useCallback(() => setSelectedProject(null), [])
+  useModalFocus(dialogRef, !!selectedProject, closeProject)
 
   return (
     <>
@@ -255,7 +258,9 @@ export default function ShowcaseClient() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
+              ref={dialogRef}
               role="dialog"
+              tabIndex={-1}
               aria-modal="true"
               aria-label={selectedProject.name}
               className="relative w-full max-w-6xl max-h-[90dvh] overflow-y-auto flex flex-col"

@@ -39,3 +39,10 @@ test('illustrative 3D model rotates, separates, and keeps finite projections',()
   for(const s of m.segments)for(const p of [s.a,s.b]){assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y));assert.ok(p.x>=0&&p.x<=620&&p.y>=0&&p.y<=380)}
  }
 })
+
+import { projects, STATIC_GALLERY_BY_CATEGORY, CATEGORIES } from '../lib/projects.ts'
+test('static gallery only displays classified photographs without category padding',()=>{
+ for(const category of CATEGORIES){const actual=STATIC_GALLERY_BY_CATEGORY[category];assert.ok(actual.length>0);assert.equal(new Set(actual).size,actual.length);assert.deepEqual(new Set(actual),new Set(projects.filter(p=>p.category===category).map(p=>p.image)))}
+ assert.deepEqual(STATIC_GALLERY_BY_CATEGORY['Under Existing'],projects.filter(p=>p.style==='Under Existing Gable').map(p=>p.image))
+ assert.equal(STATIC_GALLERY_BY_CATEGORY['Elite Room'],undefined)
+})

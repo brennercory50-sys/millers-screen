@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import Image from 'next/image'
 import { X } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useModalFocus } from '@/lib/use-modal-focus'
 import { TeamMember } from '@/lib/team'
 
 interface EmployeeModalProps {
@@ -31,24 +32,7 @@ export default function EmployeeModal({ member, isOpen, onClose }: EmployeeModal
     onClose()
   }, [onClose])
 
-  useEffect(() => {
-    if (!isOpen) return
-
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleClose()
-    }
-    document.addEventListener('keydown', handleEscape)
-    document.body.style.overflow = 'hidden'
-    document.body.style.paddingRight = `${scrollbarWidth}px`
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape)
-      document.body.style.overflow = ''
-      document.body.style.paddingRight = ''
-    }
-  }, [isOpen, handleClose])
+  useModalFocus(modalRef, isMounted && isOpen && !!member, handleClose)
 
   useEffect(() => {
     if (!isOpen || !modalRef.current) return
@@ -77,12 +61,16 @@ export default function EmployeeModal({ member, isOpen, onClose }: EmployeeModal
 
       <motion.div
         ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={member.name}
+        tabIndex={-1}
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
         className="relative w-full max-w-lg sm:max-w-xl md:max-w-2xl bg-panel rounded-2xl overflow-hidden shadow-2xl border border-white/10 flex flex-col"
-        style={{ maxHeight: '90vh' }}
+        style={{ maxHeight: '90dvh' }}
       >
         <button
           onClick={handleClose}
