@@ -1,17 +1,17 @@
 {
   "protocol": "NXT OMEGA V10",
   "date": "2026-12-29",
-  "code_checkpoint": "7ab72427e9a395828857459c91eb377e59fe6fc4",
+  "code_checkpoint": "95d5c459cbd6f9002cbd4020eb64698875806eb7",
   "branch": "redesign/skill-library-v1",
   "scope": "Customer-facing Miller’s Screen site; no customer design studio, academy, payroll or workforce platform.",
   "counts": {
-    "IN PROGRESS": 41,
-    "VERIFIED": 3,
-    "IMPLEMENTED": 23,
+    "IN PROGRESS": 39,
+    "VERIFIED": 10,
+    "IMPLEMENTED": 16,
     "BLOCKED": 25,
+    "TESTING": 5,
     "NOT STARTED": 4,
-    "TESTING": 2,
-    "REPAIRING": 2
+    "REPAIRING": 1
   },
   "tasks": [
     {
@@ -252,8 +252,8 @@
       "id": "M06.02",
       "phase": "MegaView flagship",
       "title": "Interactive standard versus MegaView comparison",
-      "status": "IMPLEMENTED",
-      "evidence": "ViewComparison and local existing assets; browser test added.",
+      "status": "TESTING",
+      "evidence": "Previous run 52635344615 comparison interaction passed. Replaced promotional graphics with existing project photographs and labeled different properties; latest visual retest pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -288,8 +288,8 @@
       "id": "M07.01",
       "phase": "Advanced 3D",
       "title": "Representative 3D model",
-      "status": "IMPLEMENTED",
-      "evidence": "Normalized 3D-coordinate geometry with rotation and SVG projection in lib/enclosure-model.ts; test passed in run 52634928802; UI verification pending.",
+      "status": "VERIFIED",
+      "evidence": "Geometry bounds unit test plus rotation/component UI interaction passed in run 52635344615. Verified representative SVG model, not engineered drawings.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -297,8 +297,8 @@
       "id": "M07.02",
       "phase": "Advanced 3D",
       "title": "Exploded structural components",
-      "status": "IMPLEMENTED",
-      "evidence": "Projected separated roof, screen, perimeter and gutter layers; pure geometry test passed.",
+      "status": "VERIFIED",
+      "evidence": "Geometry explosion test and browser separation control passed in run 52635344615.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -325,7 +325,7 @@
       "phase": "Advanced 3D",
       "title": "Touch, keyboard and non-WebGL fallback",
       "status": "IN PROGRESS",
-      "evidence": "Native rotation and explosion sliders; SVG requires no WebGL; interactive regression pending.",
+      "evidence": "Rotation and separation keyboard sliders passed in run 52635344615; physical touch device testing remains outstanding.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -342,8 +342,8 @@
       "id": "M08.02",
       "phase": "Materials",
       "title": "Magnified mesh demonstrations",
-      "status": "IMPLEMENTED",
-      "evidence": "MaterialLab visual SVG pattern comparison; explicitly illustrative.",
+      "status": "VERIFIED",
+      "evidence": "Illustrative material comparison button and descriptive result passed in run 52635344615; actual product specification approval separate.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -442,7 +442,7 @@
       "phase": "CompanyCam and authentic media",
       "title": "Remove duplicate and misleading imagery",
       "status": "IN PROGRESS",
-      "evidence": "Public feed filtering added; complete asset-level deduplication and review pending.",
+      "evidence": "Commit 914f910 removes unrelated static gallery fillers and promotional comparison graphic; concrete service card now uses neutral illustration pending authentic surface photo. Live CompanyCam asset review still blocked.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -477,8 +477,8 @@
       "id": "M11.02",
       "phase": "The Miller’s Collection",
       "title": "Enclosure and service filters",
-      "status": "IN PROGRESS",
-      "evidence": "Existing categories retained; full filter taxonomy and behavior audit pending.",
+      "status": "TESTING",
+      "evidence": "Static fallback generated from repository project classification ledger; new category-integrity unit test passed in run 52666715123. Browser category behavior pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -496,7 +496,7 @@
       "phase": "The Miller’s Collection",
       "title": "Hotspots, favorites and similar projects",
       "status": "IN PROGRESS",
-      "evidence": "Favorites implemented; project hotspots and similarity recommendations missing.",
+      "evidence": "Stable gallery favorites IDs and keyboard dialog added; reload persistence and focus tests pending. Previous preview favorites namespace changed deliberately to avoid mapping old positional IDs to wrong projects. Hotspots and recommendations still incomplete.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -585,8 +585,8 @@
       "id": "M13.04",
       "phase": "Heritage and team",
       "title": "Interactive biographies and galleries",
-      "status": "IN PROGRESS",
-      "evidence": "Existing team galleries retained; profile cards now keyboard-operable and narrow-screen min-width fixed; actual modal focus review pending.",
+      "status": "TESTING",
+      "evidence": "Preserved team identities and portraits; shared modal focus trap, Escape and restoration implemented. Browser test running.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -603,8 +603,8 @@
       "id": "M14.01",
       "phase": "Quote experience",
       "title": "Conditional project questionnaire",
-      "status": "IMPLEMENTED",
-      "evidence": "Contact form adds timeline and repair condition fields.",
+      "status": "VERIFIED",
+      "evidence": "Repair condition selection and inquiry summary control passed in browser run 52635344615; actual live lead delivery remains separate.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -675,8 +675,8 @@
       "id": "M15.04",
       "phase": "AI concierge and storm center",
       "title": "Storm guide and escalation",
-      "status": "IMPLEMENTED",
-      "evidence": "StormGuide provides safe educational guidance and contact links.",
+      "status": "VERIFIED",
+      "evidence": "Storm guide selection and structural safety escalation message passed in browser run 52635344615.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -702,8 +702,8 @@
       "id": "M16.02",
       "phase": "Financing and resources",
       "title": "Illustrative monthly payment calculator",
-      "status": "IMPLEMENTED",
-      "evidence": "Payment formula passed zero APR and known example unit test; UI verification pending.",
+      "status": "VERIFIED",
+      "evidence": "Amortization unit fixtures and $200/month browser example passed in run 52635344615. Illustrative only, not lender offer.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -738,8 +738,8 @@
       "id": "M17.01",
       "phase": "Mobile and accessibility",
       "title": "Test six viewport widths",
-      "status": "TESTING",
-      "evidence": "Prior run 52634928802: 22 passed, eight route failures and one timeout. Latest run 52635344615 testing all six widths.",
+      "status": "VERIFIED",
+      "evidence": "90 route/viewport cases executed across 320,390,430,768,1024,1440 pixels in run 52635344615: 89 passed, one 320px About overflow. Repair tracked separately in M17.05.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -766,7 +766,7 @@
       "phase": "Mobile and accessibility",
       "title": "Keyboard, focus, contrast and reduced motion",
       "status": "IN PROGRESS",
-      "evidence": "Focus/skip link, labels and motion preference added; formal accessibility assessment pending.",
+      "evidence": "Shared focus management and visible semantic dialog labels added to employee and gallery overlays; full accessibility assessment pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -774,8 +774,8 @@
       "id": "M17.05",
       "phase": "Mobile and accessibility",
       "title": "Remove overflow and visual inconsistencies",
-      "status": "REPAIRING",
-      "evidence": "320/390px team min-width and MegaView horizontal motion identified; fixes committed. Retest not completed.",
+      "status": "TESTING",
+      "evidence": "Run 52635344615 had only 320px About overflow. Commit 914f910 adjusts heading wrapping, grid minimum sizing, contact text and mobile CTA sizing. Retest pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -874,7 +874,7 @@
       "phase": "Final audit and release",
       "title": "Complete desktop/mobile browser regression",
       "status": "TESTING",
-      "evidence": "Browser actually executed; previous failures documented; latest run 52635344615 still running.",
+      "evidence": "Run 52635344615: 95 passes/96 checks; latest CI runs 52666546399 and 52666715123 pending browser results.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
@@ -892,7 +892,7 @@
       "phase": "Final audit and release",
       "title": "Adversarial review and defect repair",
       "status": "REPAIRING",
-      "evidence": "Two narrow-screen defects, nested landmarks, low contrast logo, screenshot network-idle timeout repaired in source; rerun pending.",
+      "evidence": "Reviewed actual homepage screenshot and About failure, repaired misleading media, category padding and narrow layout. New keyboard/favorites tests added. Full final audit pending.",
       "acceptance": "Deliver the full named requirement; verify behavior, scope, and relevant evidence before marking VERIFIED.",
       "verification": "Review cited source and commit; run relevant functional, integration, visual or approval gate; record actual evidence."
     },
