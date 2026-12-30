@@ -6,11 +6,11 @@ import Image from 'next/image'
 export function ViewComparison(){
  const [position,setPosition]=useState(50)
  return <div><div className="omega-compare">
-  <Image src="/images/megaview-compare-open.jpg" alt="Open-view enclosure example" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover"/>
-  <div className="absolute inset-0" style={{clipPath:'inset(0 '+(100-position)+'% 0 0)'}}><Image src="/images/megaview-compare-traditional.jpg" alt="Traditional enclosure example" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover"/></div>
+  <Image src="/images/megaview-1.jpg" alt="Open-view enclosure example" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover"/>
+  <div className="absolute inset-0" style={{clipPath:'inset(0 '+(100-position)+'% 0 0)'}}><Image src="/projects/project-72554.jpg" alt="Traditional enclosure example" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover"/></div>
   <span className="omega-label left-3">Traditional</span><span className="omega-label right-3">Open view</span>
   <div className="omega-compare-line" style={{left:position+'%'}} aria-hidden="true"/>
- </div><label className="omega-range-label" htmlFor="omega-compare">Compare views <span>{position}% traditional</span></label><input id="omega-compare" className="omega-range" type="range" min={0} max={100} value={position} onChange={e=>setPosition(Number(e.target.value))}/><p className="omega-note">Visual examples; project geometry and framing vary.</p></div>
+ </div><label className="omega-range-label" htmlFor="omega-compare">Compare views <span>{position}% traditional</span></label><input id="omega-compare" className="omega-range" type="range" min={0} max={100} value={position} onChange={e=>setPosition(Number(e.target.value))}/><p className="omega-note">Different project photographs, not a before-and-after of the same property. Project geometry and framing vary.</p></div>
 }
 const parts:{id:Part,name:string,detail:string}[]=[{id:'roof',name:'Roof framing',detail:'The roof framework supports the overhead screen system.'},{id:'uprights',name:'Uprights',detail:'Vertical members connect the enclosure frame to its supporting structure.'},{id:'screen',name:'Screen panels',detail:'Screen mesh spans openings to provide an outdoor barrier.'},{id:'perimeter',name:'Perimeter framing',detail:'Perimeter members connect the enclosure around its footprint.'},{id:'gutters',name:'Gutters',detail:'Gutter systems direct water away where specified for a particular installation.'}]
 export function EnclosureExplainer(){

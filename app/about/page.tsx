@@ -52,8 +52,8 @@ export default function AboutPage() {
 
       <section className="py-10 md:py-14 bg-bg-0">
         <div className="section-container">
-          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
-            <div className="md:col-span-2">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            <div className="min-w-0 md:col-span-2">
               <h2 className="text-text-primary text-2xl md:text-3xl font-bold mb-4">
                 The Name in Florida Aluminum Construction
               </h2>
@@ -69,21 +69,21 @@ export default function AboutPage() {
                 We do it all in-house, and we stand behind our work.
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid min-w-0 grid-cols-2 gap-3">
               <div className="bg-panel rounded-lg p-4 border border-white/5">
-                <div className="text-2xl md:text-3xl font-black text-accent-red mb-1">40+</div>
+                <div className="text-xl md:text-3xl font-black text-accent-red mb-1 break-words">40+</div>
                 <p className="text-muted text-xs">Years</p>
               </div>
               <div className="bg-panel rounded-lg p-4 border border-white/5">
-                <div className="text-2xl md:text-3xl font-black text-accent-red mb-1">1000+</div>
+                <div className="text-xl md:text-3xl font-black text-accent-red mb-1 break-words">1000+</div>
                 <p className="text-muted text-xs">Projects</p>
               </div>
               <div className="bg-panel rounded-lg p-4 border border-white/5">
-                <div className="text-2xl md:text-3xl font-black text-accent-red mb-1">100%</div>
+                <div className="text-xl md:text-3xl font-black text-accent-red mb-1 break-words">100%</div>
                 <p className="text-muted text-xs">In-House</p>
               </div>
               <div className="bg-panel rounded-lg p-4 border border-white/5">
-                <div className="text-2xl md:text-3xl font-black text-accent-red mb-1">5★</div>
+                <div className="text-xl md:text-3xl font-black text-accent-red mb-1 break-words">5★</div>
                 <p className="text-muted text-xs">Rating</p>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="omega-section omega-steel"><div className="omega-shell"><p className="omega-kicker">The Miller family</p><h2 className="omega-display omega-title">A legacy of <span>craftsmanship.</span></h2><ol className="grid gap-5 mt-8 md:grid-cols-3"><li className="card"><h3 className="font-bold text-xl">The beginning</h3><p className="text-muted mt-3">Chip Miller founded the family business, creating the foundation for Miller’s Screen.</p></li><li className="card"><h3 className="font-bold text-xl">A family tradition</h3><p className="text-muted mt-3">The next generation continues the company’s work in aluminum construction and outdoor living.</p></li><li className="card"><h3 className="font-bold text-xl">Today</h3><p className="text-muted mt-3">Meet the people who carry the Miller family’s story forward.</p></li></ol></div></section>
+      <section className="omega-section omega-steel"><div className="omega-shell"><p className="omega-kicker">The Miller family</p><h2 className="omega-display omega-title">A legacy of <span>craftsmanship.</span></h2><ol className="grid grid-cols-1 gap-5 mt-8 md:grid-cols-3"><li className="card"><h3 className="font-bold text-xl">The beginning</h3><p className="text-muted mt-3">Chip Miller founded the family business, creating the foundation for Miller’s Screen.</p></li><li className="card"><h3 className="font-bold text-xl">A family tradition</h3><p className="text-muted mt-3">The next generation continues the company’s work in aluminum construction and outdoor living.</p></li><li className="card"><h3 className="font-bold text-xl">Today</h3><p className="text-muted mt-3">Meet the people who carry the Miller family’s story forward.</p></li></ol></div></section>
       <TeamSectionClient />
 
       <section className="py-10 md:py-14 bg-bg-0">

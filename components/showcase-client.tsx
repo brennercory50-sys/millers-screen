@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Play, X } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import HeroSection from '@/components/hero-section'
-import { STATIC_GALLERY_BY_CATEGORY } from '@/lib/projects'
+import { STATIC_GALLERY_BY_CATEGORY, projects } from '@/lib/projects'
 import type { GalleryProject, GalleryApiResponse } from '@/app/api/companycam/gallery/route'
 
 async function fetchGallery(): Promise<GalleryApiResponse> {
@@ -19,8 +19,8 @@ async function fetchGallery(): Promise<GalleryApiResponse> {
 export default function ShowcaseClient() {
   const [favorites,setFavorites]=useState<string[]>([])
   const [favoritesReady,setFavoritesReady]=useState(false)
-  useEffect(()=>{try{const parsed=JSON.parse(localStorage.getItem('ms-project-favorites')||'[]');if(Array.isArray(parsed))setFavorites(parsed.filter((p):p is string=>typeof p==='string').slice(0,100))}catch{}setFavoritesReady(true)},[])
-  useEffect(()=>{if(favoritesReady){try{localStorage.setItem('ms-project-favorites',JSON.stringify(favorites))}catch{}}},[favorites,favoritesReady])
+  useEffect(()=>{try{const parsed=JSON.parse(localStorage.getItem('ms-project-favorites-v2')||'[]');if(Array.isArray(parsed))setFavorites(parsed.filter((p):p is string=>typeof p==='string').slice(0,100))}catch{}setFavoritesReady(true)},[])
+  useEffect(()=>{if(favoritesReady){try{localStorage.setItem('ms-project-favorites-v2',JSON.stringify(favorites))}catch{}}},[favorites,favoritesReady])
   const toggleFavorite=(id:string)=>setFavorites(old=>old.includes(id)?old.filter(v=>v!==id):[...old,id].slice(0,100))
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [selectedProject, setSelectedProject] = useState<GalleryProject | null>(null)
@@ -44,9 +44,9 @@ export default function ShowcaseClient() {
       if (live.length > 0) return live
     }
     const staticImages = STATIC_GALLERY_BY_CATEGORY[cat] ?? []
-    return staticImages.map((img, i) => ({
-      id: `static-${cat}-${i}`,
-      name: `${cat} Project`,
+    return staticImages.map(img => ({
+      id: `static-${img}`,
+      name: projects.find(p=>p.image===img)?.label ?? `${cat} enclosure example`,
       city: '',
       coverImageUrl: img,
       thumbnailUrl: img,
@@ -138,7 +138,7 @@ export default function ShowcaseClient() {
                 >
                   <Image
                     src={getCategoryCoverUrl(category)}
-                    alt={category}
+                    alt=""
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -175,7 +175,7 @@ export default function ShowcaseClient() {
                     {selectedCategory} Projects
                   </h3>
                   <p className="text-muted mt-2">
-                    Real completed examples of {selectedCategory.toLowerCase()} builds.
+                    Browse existing {selectedCategory.toLowerCase()} project photographs.
                   </p>
                   <p className="text-muted/70 text-sm mt-1">
                     Looking for something similar?{' '}
@@ -193,6 +193,7 @@ export default function ShowcaseClient() {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.2, delay: index * 0.03 }}
                       onClick={() => setSelectedProject(project)}
+                      aria-label={`View ${project.name}`}
                       className="relative aspect-[4/3] rounded-xl overflow-hidden group cursor-pointer bg-panel hover:shadow-xl transition-shadow duration-300"
                     >
                       <Image
@@ -254,12 +255,15 @@ export default function ShowcaseClient() {
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-6xl max-h-[90vh] flex flex-col"
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.name}
+              className="relative w-full max-w-6xl max-h-[90dvh] overflow-y-auto flex flex-col"
             >
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project image"
-                className="absolute -top-12 right-0 p-2 text-white/70 hover:text-white transition-colors"
+                className="self-end p-2 mb-2 text-white hover:text-white transition-colors"
               >
                 <X className="w-8 h-8" />
               </button>

@@ -34,7 +34,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="inline-block mb-4">
-              <div className="relative w-36 h-11">
+              <div className="relative w-36 h-16 bg-white rounded-sm">
                 <Image
                   src="/logo.png"
                   alt="Miller's Screen Logo"
@@ -74,7 +74,7 @@ export default function Footer() {
               </a>
               <a href="mailto:millersscreenoffice@gmail.com" className="flex items-center gap-3 text-muted hover:text-text-primary transition-colors text-sm">
                 <Mail className="w-4 h-4 text-accent-red flex-shrink-0" />
-                millersscreenoffice@gmail.com
+                <span className="min-w-0 break-all">millersscreenoffice@gmail.com</span>
               </a>
               <div className="flex items-start gap-3 text-muted text-sm">
                 <MapPin className="w-4 h-4 text-accent-red flex-shrink-0 mt-0.5" />

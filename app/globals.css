@@ -253,3 +253,6 @@ body::before {
 
 /* Preserve original dark-lettered logo on a neutral light plaque. */
 .omega-brand-logo,.omega-brand-entrance img{background:#f5f5f3;border-radius:4px;padding:4px;object-fit:contain}.omega-brand-entrance img{max-width:140px}.omega-brand-logo{max-width:120px}.omega-model{contain:paint}
+
+/* Narrow screens: fit long words without clipping or horizontal scrolling. */
+.omega-title{overflow-wrap:anywhere;min-width:0}.omega-trust-grid>div>div{min-width:0;overflow-wrap:anywhere}.omega-split>*,.omega-service-text{min-width:0}.omega-service-illustration{display:grid;place-items:center;height:100%;color:#b9c2cb;background:repeating-linear-gradient(135deg,#22272f 0 2px,#1b2027 2px 20px)}.omega-service-illustration svg{width:50px;height:50px;stroke-width:1.2}.omega-service-illustration span{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:#c9cdd2;text-align:center}.omega-service-illustration-inner{display:grid;justify-items:center;gap:.65rem;padding:.75rem}@media(max-width:359px){.omega-title{font-size:1.95rem}.omega-hero h1{overflow-wrap:anywhere}.omega-service-hero h1{font-size:2rem}.omega-trust-grid{gap:.5rem}.omega-brand-entrance{max-width:100%}}
