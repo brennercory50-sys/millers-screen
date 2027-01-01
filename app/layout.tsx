@@ -15,6 +15,7 @@ import UtmTracker from '@/components/utm-tracker'
 import CookieConsent from '@/components/cookie-consent'
 import { TeamModalProvider } from '@/context/TeamModalContext'
 import { Providers } from '@/components/providers'
+import MotionRoot from '@/components/motion-root'
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXTAUTH_URL || 'https://millersscreen.com'
@@ -195,6 +196,7 @@ export default function RootLayout({
         <GoogleAnalytics />
         <UtmTracker />
         <CookieConsent />
+        <MotionRoot />
         <a className="omega-skip" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1" tabIndex={-1}>

@@ -26,13 +26,19 @@ for(const z of [-2,2])edge([-3,2.43,z],[3,2.43,z],'gutters')
 for(const z of [-1,1])edge([-3,3.1,z],[3,3.1,z],'roof')
 faces.push({points:[top[0],top[1],ridge[1],ridge[0]],part:'screen'})
 faces.push({points:[ridge[0],ridge[1],top[2],top[3]],part:'screen'})
+// Shared by the SVG projection and the WebGL scene so both show the same illustrative geometry.
+export const modelSegments:readonly Segment[]=segments
+export const modelFaces:readonly Face[]=faces
+export function partOffset(part:Part,e:number):Point3{
+ const o:Record<Part,Point3>={roof:[0,1.35*e,0],uprights:[0,0,0],screen:[-.8*e,0,.5*e],perimeter:[0,-.6*e,0],gutters:[0,.45*e,.9*e]}
+ return o[part]
+}
 export function projectModel(angle:number,explode:number){
  const az=(Number.isFinite(angle)?angle:35)*Math.PI/180
  const e=Math.max(0,Math.min(100,Number.isFinite(explode)?explode:0))/100
  const cos=Math.cos(az),sin=Math.sin(az),pitch=.45
- const offset:Record<Part,Point3>={roof:[0,1.35*e,0],uprights:[0,0,0],screen:[-.8*e,0,.5*e],perimeter:[0,-.6*e,0],gutters:[0,.45*e,.9*e]}
  function project(p:Point3,part:Part){
-  const [ox,oy,oz]=offset[part],x=p[0]+ox,y=p[1]+oy,z=p[2]+oz
+  const [ox,oy,oz]=partOffset(part,e),x=p[0]+ox,y=p[1]+oy,z=p[2]+oz
   const rx=x*cos-z*sin,rz=x*sin+z*cos
   return {x:310+rx*44,y:218-(y-1.6)*44*Math.cos(pitch)+rz*44*Math.sin(pitch),depth:rz}
  }
