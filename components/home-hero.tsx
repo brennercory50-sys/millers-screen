@@ -5,7 +5,7 @@ import { ArrowRight, Play } from 'lucide-react'
 
 export default function HomeHero() {
  return <section className="omega-hero" aria-labelledby="omega-hero-title">
-   <div className="omega-hero-media" data-parallax="0.18"><Image src="/images/pool-hero.jpg" alt="" fill priority sizes="(max-width: 767px) 250vw, 100vw" className="omega-hero-photo omega-hero-photo-home"/></div>
+   <div className="omega-hero-media" data-parallax="0.18"><Image src="/images/pool-1.jpg" alt="" fill priority sizes="(max-width: 767px) 250vw, 100vw" className="omega-hero-photo omega-hero-photo-home"/></div>
    <div className="omega-shade"/>
    <div className="omega-hero-grid" aria-hidden="true"><i/></div>
    <div className="omega-hero-beam" aria-hidden="true"/>

@@ -371,5 +371,5 @@ html[data-intro="play"] .omega-intro-screen{display:block;position:fixed;inset:0
 }
 
 /* Homepage hero photograph: on narrow screens shift the crop toward the pool and spa. */
-@media(max-width:767px){.omega-hero-photo-home{object-position:var(--hero-x,72%) 50%}}
+@media(max-width:767px){.omega-hero-photo-home{object-position:var(--hero-x,58%) 50%}}
 @media(max-width:767px){.omega-hero:has(.omega-hero-photo-home) .omega-shade{background:linear-gradient(0deg,#090b0ff2 0%,#090b0fc4 26%,#090b0f6b 52%,#090b0f12 86%)}.omega-hero:has(.omega-hero-photo-home) .omega-intro{text-shadow:0 1px 10px #000c}}
