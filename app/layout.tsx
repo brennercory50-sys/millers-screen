@@ -16,6 +16,7 @@ import CookieConsent from '@/components/cookie-consent'
 import { TeamModalProvider } from '@/context/TeamModalContext'
 import { Providers } from '@/components/providers'
 import MotionRoot from '@/components/motion-root'
+import IntroScreen, { introScript } from '@/components/intro-screen'
 
 export async function generateMetadata(): Promise<Metadata> {
   const baseUrl = process.env.NEXTAUTH_URL || 'https://millersscreen.com'
@@ -83,8 +84,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         {/* LocalBusiness Schema */}
         <script
           type="application/ld+json"
@@ -197,6 +199,7 @@ export default function RootLayout({
         <UtmTracker />
         <CookieConsent />
         <MotionRoot />
+        <IntroScreen />
         <a className="omega-skip" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content" className="flex-1" tabIndex={-1}>
