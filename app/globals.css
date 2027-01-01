@@ -369,3 +369,6 @@ html[data-intro="play"] .omega-intro-screen{display:block;position:fixed;inset:0
  .omega-hero-media,.omega-drift{transform:none}
  .omega-service:hover .omega-service-photo img,.omega-project:hover>img{transform:none}
 }
+
+/* Homepage hero photograph: on narrow screens shift the crop toward the pool and spa. */
+@media(max-width:767px){.omega-hero-photo-home{object-position:var(--hero-x,72%) 50%}}
