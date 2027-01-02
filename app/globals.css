@@ -370,6 +370,6 @@ html[data-intro="play"] .omega-intro-screen{display:block;position:fixed;inset:0
  .omega-service:hover .omega-service-photo img,.omega-project:hover>img{transform:none}
 }
 
-/* Homepage hero photograph: on narrow screens shift the crop toward the pool and spa. */
-@media(max-width:767px){.omega-hero-photo-home{object-position:var(--hero-x,58%) 50%}}
-@media(max-width:767px){.omega-hero:has(.omega-hero-photo-home) .omega-shade{background:linear-gradient(0deg,#090b0ff2 0%,#090b0fc4 26%,#090b0f6b 52%,#090b0f12 86%)}.omega-hero:has(.omega-hero-photo-home) .omega-intro{text-shadow:0 1px 10px #000c}}
+/* Homepage hero on phones: show the whole wide photograph across the top, uncropped, with the copy on a solid band beneath it. */
+@media(max-width:767px){.omega-hero:has(.omega-hero-photo-home){display:block;min-height:0;padding-top:50vw}.omega-hero:has(.omega-hero-photo-home) .omega-hero-media{inset:0 0 auto 0;height:57vw;transform:none;overflow:hidden}.omega-hero-photo-home{object-position:50% 50%}
+.omega-hero:has(.omega-hero-photo-home) .omega-shade{background:linear-gradient(180deg,#0b0d1000 0,#0b0d1000 30vw,#0b0d10 56vw,#0b0d10 100%)}.omega-hero:has(.omega-hero-photo-home) .omega-hero-copy{padding-block:0 2.25rem}.omega-hero:has(.omega-hero-photo-home) .omega-brand-entrance img{width:112px}.omega-hero:has(.omega-hero-photo-home) .omega-hero-grid{display:none}}
