@@ -51,7 +51,7 @@ export default function Footer() {
           {/* Quick Links */}
           <div>
             <h4 className="text-lg font-semibold mb-4 text-text-primary">Quick Links</h4>
-            <nav className="flex flex-col gap-2">
+            <nav className="grid grid-cols-2 gap-x-4 gap-y-2 md:flex md:flex-col">
               {quickLinks?.map((link) => (
                 <Link
                   key={link?.href ?? ''}

@@ -2,7 +2,6 @@ import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { MapPin, Phone, CheckCircle, ArrowRight, Star, Clock } from 'lucide-react'
-import MobileCTABar from '@/components/mobile-cta-bar'
 
 const CITIES: Record<string, { name: string; description: string; neighborhoods: string[] }> = {
   'daytona-beach': {
@@ -409,7 +408,6 @@ export default async function ServiceAreaPage({ params }: Props) {
         </div>
       </section>
 
-      <MobileCTABar />
     </>
   )
 }

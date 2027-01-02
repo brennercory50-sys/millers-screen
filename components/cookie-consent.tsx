@@ -34,9 +34,9 @@ export default function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-0 left-0 right-0 z-[60] p-3 sm:p-4 pb-20 lg:pb-4"
+          className="fixed bottom-0 left-0 right-0 z-[60] pointer-events-none p-3 sm:p-4 pb-20 lg:pb-4"
         >
-          <div className="max-w-4xl mx-auto bg-panel border border-line rounded-xl shadow-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="pointer-events-auto max-w-4xl mx-auto bg-panel border border-line rounded-xl shadow-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <p className="text-sm text-text-primary flex-1 leading-relaxed">
               We use cookies and analytics to improve our site and ads.{' '}
               <Link href="/privacy" className="text-accent-red hover:underline">

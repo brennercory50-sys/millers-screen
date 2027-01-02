@@ -1,11 +1,22 @@
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import type React from 'react'
 import { ArrowRight, Play } from 'lucide-react'
+import HeroDrone from './hero-drone'
+
+const shared={alt:'',sizes:'100vw',priority:true} as const
 
 export default function HomeHero() {
+ const {props:phone}=getImageProps({...shared,src:'/images/megaview-drone-poster.jpg',width:1116,height:628})
+ const {props:wide}=getImageProps({...shared,src:'/images/pool-1.jpg',width:1920,height:1080})
  return <section className="omega-hero" aria-labelledby="omega-hero-title">
-   <div className="omega-hero-media" data-parallax="0.18"><Image src="/images/pool-1.jpg" alt="" fill priority sizes="(max-width: 767px) 250vw, 100vw" className="omega-hero-photo omega-hero-photo-home"/></div>
+   <div className="omega-hero-media" data-parallax="0.18"><picture>
+    {/* Phones open on the first frame of the drone clip so the video fades in without a jump. */}
+    <source media="(max-width: 767px)" srcSet={phone.srcSet} sizes="100vw"/>
+    {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+    <img {...wide} alt="" className="omega-hero-photo omega-hero-photo-home"/>
+   </picture></div>
+   <HeroDrone/>
    <div className="omega-shade"/>
    <div className="omega-hero-grid" aria-hidden="true"><i/></div>
    <div className="omega-hero-beam" aria-hidden="true"/>

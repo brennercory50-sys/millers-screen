@@ -60,6 +60,9 @@ export default function GalleryCarousel() {
     safeIndex * ITEMS_PER_PAGE + ITEMS_PER_PAGE
   )
 
+  // The hand-picked gallery above already covers this case, so an empty or unavailable feed stays out of the way.
+  if (isLoading || activeProjects.length === 0) return null
+
   return (
     <section className="py-12 md:py-16 bg-bg-1">
       <div className="section-container">
